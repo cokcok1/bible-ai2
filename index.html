@@ -2,8 +2,8 @@
 <html lang="zh-HK">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>聖經研讀 / Bible Study (V34)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聖經研讀 / Bible Study (V35)</title>
 
     <link rel="apple-touch-icon" sizes="180x180" href="bible-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="bible-icon.png">
@@ -16,10 +16,10 @@
 
     <style>
         :root {
-            --bg: #f0f2f5; 
-            --text: #333333;
-            --primary: #2c3e50;
-            --accent: #8e44ad;
+            --bg: #f4f1e8; 
+            --text: #29343d;
+            --primary: #344b5e;
+            --accent: #557f78;
             
             --glass-bg: rgba(255, 255, 255, 0.95);
             --glass-border: 1px solid rgba(255, 255, 255, 0.9);
@@ -33,20 +33,20 @@
             
             --scripture-size: 1.25rem;
             --highlight-color: #f1c40f55;
-            --gemini-title-border: #f39c12;
+            --gemini-title-border: #c9984a;
             
             /* 新增熱線按鈕顏色 */
-            --hotline-green: #27ae60;
+            --hotline-green: #388a66;
 
             --element-height: 52px; /* 統一高度 */
         }
 
         /* 深色模式 */
         [data-theme="dark"] {
-            --bg: #0f172a;
+            --bg: #111c24;
             --text: #e2e8f0;
-            --primary: #60a5fa;
-            --accent: #a78bfa;
+            --primary: #9fc6d6;
+            --accent: #91b8ad;
             
             --glass-bg: rgba(30, 41, 59, 0.85); 
             --glass-border: 1px solid rgba(255, 255, 255, 0.1);
@@ -276,6 +276,27 @@
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
+        .reading-settings {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            flex-wrap: wrap; margin: 0 auto 15px; color: var(--text);
+        }
+        .font-controls { display: flex; align-items: center; gap: 8px; }
+        .setting-btn {
+            min-height: 42px; min-width: 46px; padding: 6px 12px;
+            border: 1px solid var(--input-border); border-radius: 9px;
+            background: var(--input-bg); color: var(--text); font-size: 1rem;
+            font-weight: 600; cursor: pointer;
+        }
+        .setting-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+        .setting-btn:active { transform: scale(0.97); }
+        .theme-toggle { border-color: var(--accent); }
+        .reading-position {
+            flex-basis: 100%; text-align: center; min-height: 1.2em;
+            color: #66757f; font-size: 0.9rem;
+        }
+        [data-theme="dark"] .reading-position { color: #bdcbd1; }
+        [data-theme="dark"] .verse-num { color: #b5c2c8; }
+
         .footer-note {
             text-align: right; font-size: 0.75rem; color: #888;
             border-top: 1px solid rgba(128,128,128,0.1); padding-top: 10px; font-style: italic;
@@ -300,6 +321,16 @@
         </div>
 
         <div class="subtitle" id="sourceLabel">資料來源：和合本繁體</div>
+
+        <div class="reading-settings" aria-label="閱讀設定">
+            <div class="font-controls">
+                <button class="setting-btn" type="button" id="fontDown" onclick="adjustReadingFont(-0.1)" aria-label="縮小經文字體">A−</button>
+                <span id="fontSizeLabel">字體 125%</span>
+                <button class="setting-btn" type="button" id="fontUp" onclick="adjustReadingFont(0.1)" aria-label="放大經文字體">A+</button>
+            </div>
+            <button class="setting-btn theme-toggle" type="button" id="themeToggle" onclick="toggleReadingTheme()">🌙 夜間模式</button>
+            <span id="readingPosition" class="reading-position" aria-live="polite">閱讀位置會自動保存</span>
+        </div>
 
         <div id="loadingArea" class="loading-container">
             <div id="loadingText">正在下載資料庫 (4.5MB)...</div>
@@ -354,7 +385,7 @@
             <div id="geminiResult" class="gemini-content"></div>
         </div>
 
-        <div class="footer-note" id="footerVer">Powered by Google Gemini AI. 內容只供參考 2026-07-05 (V34)</div>
+        <div class="footer-note" id="footerVer">Powered by Google Gemini AI. 內容只供參考 2026-12-05 (V35)</div>
     </div>
 </div>
 
@@ -375,6 +406,98 @@
     // 語音合成全域變數
     let synth = window.speechSynthesis;
     let availableVoices = [];
+
+    // --- Personal reading preferences ---
+    function saveReadingPreferences() {
+        try {
+            localStorage.setItem('bibleStudyPreferences', JSON.stringify({
+                fontSize: currentFontSize,
+                theme: document.documentElement.getAttribute('data-theme') || 'light'
+            }));
+        } catch (e) { /* Keep reading available if storage is disabled. */ }
+    }
+
+    function loadReadingPreferences() {
+        try {
+            const prefs = JSON.parse(localStorage.getItem('bibleStudyPreferences') || '{}');
+            if (Number.isFinite(Number(prefs.fontSize))) currentFontSize = Math.min(2, Math.max(1, Number(prefs.fontSize)));
+            document.documentElement.setAttribute('data-theme', prefs.theme === 'dark' ? 'dark' : 'light');
+        } catch (e) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+        document.documentElement.style.setProperty('--scripture-size', currentFontSize + 'rem');
+        updateReadingSettingsLabels();
+    }
+
+    function updateReadingSettingsLabels() {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const label = document.getElementById('fontSizeLabel');
+        const themeButton = document.getElementById('themeToggle');
+        const fontDown = document.getElementById('fontDown');
+        const fontUp = document.getElementById('fontUp');
+        const position = document.getElementById('readingPosition');
+        if (!label || !themeButton) return;
+        label.textContent = (currentLang === 'zh' ? '字體 ' : 'Text ') + Math.round(currentFontSize * 100) + '%';
+        themeButton.textContent = dark
+            ? (currentLang === 'zh' ? '☀️ 日間模式' : '☀️ Light mode')
+            : (currentLang === 'zh' ? '🌙 夜間模式' : '🌙 Dark mode');
+        fontDown.setAttribute('aria-label', currentLang === 'zh' ? '縮小經文字體' : 'Decrease text size');
+        fontUp.setAttribute('aria-label', currentLang === 'zh' ? '放大經文字體' : 'Increase text size');
+        if (position && !position.dataset.reference) {
+            position.textContent = currentLang === 'zh' ? '閱讀位置會自動保存' : 'Reading position saves automatically';
+        }
+    }
+
+    function adjustReadingFont(change) {
+        currentFontSize = Math.round(Math.min(2, Math.max(1, currentFontSize + change)) * 100) / 100;
+        document.documentElement.style.setProperty('--scripture-size', currentFontSize + 'rem');
+        updateReadingSettingsLabels();
+        saveReadingPreferences();
+    }
+
+    function toggleReadingTheme() {
+        const root = document.documentElement;
+        root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        updateReadingSettingsLabels();
+        saveReadingPreferences();
+    }
+
+    function updateReadingPosition(reference) {
+        const position = document.getElementById('readingPosition');
+        if (!position) return;
+        position.dataset.reference = reference || '';
+        position.textContent = reference
+            ? (currentLang === 'zh' ? '上次閱讀：' : 'Last read: ') + reference
+            : (currentLang === 'zh' ? '閱讀位置會自動保存' : 'Reading position saves automatically');
+    }
+
+    function saveLastReading(book, chapter, startVerse, endVerse) {
+        try {
+            localStorage.setItem('bibleStudyLastReading_' + currentLang, JSON.stringify({
+                book, chapter: Number(chapter), start: startVerse, end: endVerse
+            }));
+        } catch (e) { /* Keep reading available if storage is disabled. */ }
+    }
+
+    function restoreLastReading() {
+        try {
+            const saved = JSON.parse(localStorage.getItem('bibleStudyLastReading_' + currentLang) || 'null');
+            if (!saved || !bibleData[saved.book] || !bibleData[saved.book][saved.chapter]) return;
+            bookSel.value = saved.book;
+            updateChapters();
+            chapSel.value = String(saved.chapter);
+            updateStartVerses();
+            const start = saved.start == null ? 'all' : String(saved.start);
+            if (start === 'all' || bibleData[saved.book][saved.chapter][start]) {
+                startVerSel.value = start;
+                updateEndVerses();
+                if (start !== 'all' && saved.end != null && endVerSel.querySelector('option[value="' + saved.end + '"]')) {
+                    endVerSel.value = String(saved.end);
+                }
+                displayScripture();
+            }
+        } catch (e) { /* Ignore stale or unavailable saved positions. */ }
+    }
 
     // --- Translations ---
     const i18n = {
@@ -439,11 +562,12 @@
     };
 
     // --- Initialization ---
-    // 日期固定 V34
-    const today = "2026-07-05";
+    // 日期固定 V35
+    const today = "2026-12-05";
     
     // Initial Load (Default Chinese)
     window.onload = function() {
+        loadReadingPreferences();
         updateUIText();
         loadBibleData(BIBLE_URL_ZH);
     };
@@ -490,10 +614,11 @@
         document.getElementById('copyBtn').innerText = t.copyBtn;
         document.getElementById('geminiHeader').innerText = t.geminiHeader;
         document.getElementById('loadingMsg').innerText = t.loadingMsg;
-        // V34 更新
-        document.getElementById('footerVer').innerText = `${t.footer} ${today} (V34)`;
+        // V35 更新
+        document.getElementById('footerVer').innerText = `${t.footer} ${today} (V35)`;
         document.getElementById('loadingText').innerText = t.loadingText;
         document.getElementById('toLabel').innerText = t.to;
+        updateReadingSettingsLabels();
     }
 
     // --- Data Loading ---
@@ -627,7 +752,7 @@
                 }
 
                 results.forEach(res => {
-                    const highlighted = res.text.replace(highlightRegex, `<span style="background:var(--highlight-color); font-weight:bold;">$1</span>`);
+                    const highlighted = formatVerseText(res.text).replace(highlightRegex, `<span style="background:var(--highlight-color); font-weight:bold;">$1</span>`);
                     html += `<div class="result-item" onclick="jumpToScripture('${res.book}', ${res.chap}, ${res.ver})">
                         <span class="result-ref">${res.book} ${res.chap}:${res.ver}</span>
                         <div class="result-text">${highlighted}</div>
@@ -669,6 +794,7 @@
             op.value = bk; op.text = bk; bookSel.add(op);
         });
         updateChapters();
+        restoreLastReading();
     }
 
     function updateChapters() {
@@ -792,7 +918,7 @@
             refText = `${book} ${t.chapterPre}${chap}${t.chapterSuf}`;
             const verses = bibleData[book][chap];
             Object.keys(verses).map(Number).sort((a,b)=>a-b).forEach(v => {
-                displayText += `<span class='verse-num'>[${v}]</span>${verses[v]}\n`;
+                displayText += `<span class='verse-num'>[${v}]</span>${formatVerseText(verses[v])}\n`;
             });
             contextBtn.style.display = "none";
         } else {
@@ -805,7 +931,7 @@
             }
             for (let i = startNum; i <= endNum; i++) {
                 if (bibleData[book][chap][i]) {
-                    displayText += `<span class='verse-num'>[${i}]</span>${bibleData[book][chap][i]}\n`;
+                    displayText += `<span class='verse-num'>[${i}]</span>${formatVerseText(bibleData[book][chap][i])}\n`;
                 }
             }
             contextBtn.style.display = "block";
@@ -817,6 +943,15 @@
         document.getElementById('actionArea').style.display = 'grid';
 
         generateHiddenPrompt(refText);
+        saveLastReading(book, chap, startVer, startVer === 'all' ? null : endVerSel.value);
+        updateReadingPosition(refText);
+    }
+
+    function formatVerseText(text) {
+        const value = String(text || '');
+        return currentLang === 'zh'
+            ? value.replace(/[\\s\\u3000]+/g, '')
+            : value.replace(/\\s+/g, ' ').trim();
     }
 
     function switchToWholeChapter() {
