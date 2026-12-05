@@ -950,8 +950,8 @@
     function formatVerseText(text) {
         const value = String(text || '');
         return currentLang === 'zh'
-            ? value.replace(/[\\s\\u3000]+/g, '')
-            : value.replace(/\\s+/g, ' ').trim();
+            ? value.replace(/[\s\u3000]+/g, '')
+            : value.replace(/\s+/g, ' ').trim();
     }
 
     function switchToWholeChapter() {
