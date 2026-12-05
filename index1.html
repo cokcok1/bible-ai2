@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>聖經研讀(V38)</title>
+    <title>聖經研讀(V39)</title>
 
     <link rel="apple-touch-icon" sizes="180x180" href="bible-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="bible-icon.png">
@@ -549,12 +549,12 @@
     </style>
     <style>
       .main-control-card { grid-template-columns:1fr; gap:7px; }
-      h1 { grid-column:1/-1; grid-row:auto; text-align:left; font-size:calc(var(--scripture-size) + .18rem); }
-      .top-toolbar { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; }
+      h1 { grid-column:1/-1; grid-row:auto; text-align:left; font-size:calc(var(--scripture-size) + .3rem); }
+      .top-toolbar { grid-column:1/-1; display:flex; justify-content:flex-start; align-items:center; gap:8px; width:100%; }
       .lang-switch-row { grid-column:auto; grid-row:auto; justify-content:flex-start; align-items:center; flex-wrap:nowrap; gap:5px; min-width:0; margin:0; }
       .lang-btn { min-height:34px; padding:4px 9px; border-radius:999px; white-space:nowrap; }
       .hotline-btn { background:var(--hotline-green) !important; color:#fff !important; border-color:var(--hotline-green) !important; font-weight:600; box-shadow:none; }
-      .reading-settings { grid-column:auto; grid-row:auto; justify-content:flex-end; align-items:center; flex-wrap:nowrap; gap:4px; margin:0; min-width:0; }
+      .reading-settings { grid-column:auto; grid-row:auto; justify-content:flex-start; align-items:center; flex-wrap:nowrap; gap:4px; margin:0 0 0 10px; min-width:0; }
       .setting-btn { min-width:32px; min-height:34px; padding:3px 7px; }
       .action-area { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
       .glass-btn { min-height:60px; padding:6px 5px; line-height:1.2; }
@@ -568,9 +568,11 @@
         .glass-btn { min-height:72px; padding:5px 4px; font-size:.92rem !important; }
       }
       @media(max-width:365px) {
-        .top-toolbar { flex-wrap:wrap; }
-        .lang-switch-row { flex:1 1 100%; }
-        .reading-settings { margin-left:auto; }
+        .top-toolbar { flex-wrap:nowrap; gap:3px; }
+        .lang-switch-row { flex:0 0 auto; gap:2px; }
+        .lang-btn { padding:3px 5px; font-size:.78rem !important; }
+        .reading-settings { margin-left:auto; gap:2px; }
+        .setting-btn { min-width:27px; padding:2px 4px; }
       }
     </style>
 </head>
@@ -1241,7 +1243,7 @@
         
         // 如果正在朗讀，切換經文時自動停止
         if (synth.speaking) synth.cancel();
-        document.getElementById('ttsBtn').innerHTML = currentLang === 'zh' ? '🗣️ 廣東話朗讀' : '🗣️ Read Aloud';
+        document.getElementById('ttsBtn').innerHTML = currentLang === 'zh' ? '廣東話朗讀' : 'Read Aloud';
         
         const book = bookSel.value;
         const chap = chapSel.value;
@@ -1324,7 +1326,7 @@
         // 如果正在朗讀，則停止
         if (synth.speaking) {
             synth.cancel();
-            btn.innerHTML = currentLang === 'zh' ? '🗣️ 廣東話朗讀' : '🗣️ Read Aloud';
+            btn.innerHTML = currentLang === 'zh' ? '廣東話朗讀' : 'Read Aloud';
             return;
         }
 
@@ -1361,17 +1363,17 @@
 
         // 當朗讀結束時，將按鈕恢復原狀
         utterance.onend = function() {
-            btn.innerHTML = currentLang === 'zh' ? '🗣️ 廣東話朗讀' : '🗣️ Read Aloud';
+            btn.innerHTML = currentLang === 'zh' ? '廣東話朗讀' : 'Read Aloud';
         };
 
         // 朗讀出錯時的保護機制
         utterance.onerror = function() {
             synth.cancel();
-            btn.innerHTML = currentLang === 'zh' ? '🗣️ 廣東話朗讀' : '🗣️ Read Aloud';
+            btn.innerHTML = currentLang === 'zh' ? '廣東話朗讀' : 'Read Aloud';
         };
 
         synth.speak(utterance);
-        btn.innerHTML = currentLang === 'zh' ? '⏹️ 停止朗讀' : '⏹️ Stop';
+        btn.innerHTML = currentLang === 'zh' ? '停止朗讀' : 'Stop';
     }
 
     function generateHiddenPrompt(ref) {
