@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>聖經研讀(V41)</title>
+    <title>聖經研讀(V42)</title>
 
     <link rel="apple-touch-icon" sizes="180x180" href="pwa-icon-180.png">
     <link rel="icon" type="image/png" sizes="192x192" href="pwa-icon-192.png">
@@ -609,6 +609,57 @@
   .gemini-content { font-size: 1.12rem; }
 }
 </style>
+<style>
+/* V42: avoid duplicate passage heading and keep chapter navigation on screen */
+#resultCard .ref-title { display:none !important; }
+.focus-bar > .focus-nav { display:none !important; }
+.chapter-float-controls {
+  position:fixed;
+  z-index:1000;
+  top:50%;
+  inset-inline:0;
+  transform:translateY(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-inline:max(10px, env(safe-area-inset-left));
+  pointer-events:none;
+}
+.chapter-float-controls[hidden] { display:none !important; }
+.chapter-float-nav {
+  pointer-events:auto;
+  display:grid;
+  place-items:center;
+  width:52px;
+  height:52px;
+  padding:0 0 4px;
+  border:1px solid rgba(110,99,86,.22);
+  border-radius:50%;
+  background:rgba(255,250,243,.72);
+  color:#4a4843;
+  box-shadow:0 3px 12px rgba(38,31,23,.15);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  font:inherit;
+  font-size:2.1rem;
+  line-height:1;
+  opacity:.72;
+  cursor:pointer;
+  transition:opacity .18s ease, transform .18s ease, background .18s ease;
+}
+.chapter-float-nav:hover,
+.chapter-float-nav:focus-visible { opacity:1; transform:scale(1.05); }
+.chapter-float-nav:active { transform:scale(.96); }
+[data-theme="dark"] .chapter-float-nav {
+  background:rgba(36,47,56,.72);
+  color:#f5f1e8;
+  border-color:rgba(255,255,255,.24);
+}
+@media(max-width:600px) {
+  .chapter-float-controls { padding-inline:max(8px, env(safe-area-inset-left)); }
+  .chapter-float-nav { width:46px; height:46px; font-size:1.9rem; }
+}
+</style>
 </head>
 <body>
 
@@ -705,7 +756,7 @@
             <div id="geminiResult" class="gemini-content"></div>
         </div>
 
-        <div class="footer-note"><span id="sourceLabel">資料來源：和合本繁體</span><span id="footerVer">V41</span></div>
+        <div class="footer-note"><span id="sourceLabel">資料來源：和合本繁體</span><span id="footerVer">V42</span></div>
     </div>
 </div>
 
@@ -958,7 +1009,7 @@
         document.getElementById('geminiHeader').innerText = t.geminiHeader;
         document.getElementById('loadingMsg').innerText = t.loadingMsg;
         // V35 更新
-        document.getElementById('footerVer').innerText = 'V41';
+        document.getElementById('footerVer').innerText = 'V42';
         document.getElementById('loadingText').innerText = t.loadingText;
         document.getElementById('toLabel').innerText = t.to;
         updateReadingSettingsLabels();
@@ -1313,6 +1364,7 @@
         document.getElementById('resultCard').style.display = 'block';
         document.getElementById('displayRef').innerText = refText;
         document.getElementById('displayText').innerHTML = displayText;
+        document.getElementById('chapterFloatControls').hidden = false;
         document.getElementById('actionArea').style.display = 'grid';
 
         generateHiddenPrompt(refText);
@@ -1662,5 +1714,9 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
 </script>
+<div class="chapter-float-controls" id="chapterFloatControls" role="group" aria-label="章節導覽" hidden>
+  <button type="button" class="chapter-float-nav" onclick="prevChapter()" aria-label="上一章" title="上一章">‹</button>
+  <button type="button" class="chapter-float-nav" onclick="nextChapter()" aria-label="下一章" title="下一章">›</button>
+</div>
 </body>
 </html>
