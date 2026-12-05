@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>聖經研讀(V43)</title>
+    <title>聖經研讀(V44)</title>
 
     <link rel="apple-touch-icon" sizes="180x180" href="pwa-icon-180.png">
     <link rel="icon" type="image/png" sizes="192x192" href="pwa-icon-192.png">
@@ -610,7 +610,7 @@
 }
 </style>
 <style>
-/* V43: avoid duplicate passage heading and keep chapter navigation on screen */
+/* V44: avoid duplicate passage heading and keep chapter navigation on screen */
 #resultCard .ref-title { display:none !important; }
 .focus-bar > .focus-nav { display:none !important; }
 .chapter-float-controls {
@@ -646,6 +646,16 @@
   opacity:.72;
   cursor:pointer;
   transition:opacity .18s ease, transform .18s ease, background .18s ease;
+}
+.chapter-float-nav svg {
+  display:block;
+  width:28px;
+  height:28px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
 .chapter-float-nav:hover,
 .chapter-float-nav:focus-visible { opacity:1; transform:scale(1.05); }
@@ -756,7 +766,7 @@
             <div id="geminiResult" class="gemini-content"></div>
         </div>
 
-        <div class="footer-note"><span id="sourceLabel">資料來源：和合本繁體</span><span id="footerVer">V43</span></div>
+        <div class="footer-note"><span id="sourceLabel">資料來源：和合本繁體</span><span id="footerVer">V44</span></div>
     </div>
 </div>
 
@@ -1009,7 +1019,7 @@
         document.getElementById('geminiHeader').innerText = t.geminiHeader;
         document.getElementById('loadingMsg').innerText = t.loadingMsg;
         // V35 更新
-        document.getElementById('footerVer').innerText = 'V43';
+        document.getElementById('footerVer').innerText = 'V44';
         document.getElementById('loadingText').innerText = t.loadingText;
         document.getElementById('toLabel').innerText = t.to;
         updateReadingSettingsLabels();
@@ -1715,8 +1725,8 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <div class="chapter-float-controls" id="chapterFloatControls" role="group" aria-label="章節導覽" hidden>
-  <button type="button" class="chapter-float-nav" onclick="prevChapter()" aria-label="上一章" title="上一章">‹</button>
-  <button type="button" class="chapter-float-nav" onclick="nextChapter()" aria-label="下一章" title="下一章">›</button>
+  <button type="button" class="chapter-float-nav" onclick="prevChapter()" aria-label="上一章" title="上一章"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="chapter-float-nav" onclick="nextChapter()" aria-label="下一章" title="下一章"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 </div>
 </body>
 </html>
