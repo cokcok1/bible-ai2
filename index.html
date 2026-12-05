@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>聖經研讀 / Bible Study (V35)</title>
+    <title>聖經研讀(V39)</title>
 
-    <link rel="apple-touch-icon" sizes="180x180" href="bible-icon.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="bible-icon.png">
-    <link rel="icon" type="image/png" href="bible-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="pwa-icon-180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="pwa-icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="pwa-icon-512.png">
     
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -245,33 +245,33 @@
         }
         .context-btn:active { transform: translateY(2px); }
 
-        /* Gemini 區塊 */
-        .gemini-section {
+        /*  區塊 */
+        .-section {
             display: none; 
             background: var(--glass-bg);
             padding: 25px; border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid var(--glass-border); 
             margin-top: 20px; color: var(--text);
         }
-        .gemini-header {
+        .-header {
             display: flex; align-items: center; gap: 10px;
             font-size: 1.2rem; font-weight: bold; color: var(--text);
-            margin-bottom: 10px; border-bottom: 2px solid var(--gemini-title-border); padding-bottom: 10px;
+            margin-bottom: 10px; border-bottom: 2px solid var(---title-border); padding-bottom: 10px;
         }
-        .gemini-content { font-size: 1.05rem; line-height: 1.7; color: var(--text); opacity: 0.9; }
-        .gemini-content h1, .gemini-content h2, .gemini-content h3 { 
+        .-content { font-size: 1.05rem; line-height: 1.7; color: var(--text); opacity: 0.9; }
+        .-content h1, .-content h2, .-content h3 { 
             color: var(--primary); margin-top: 15px; margin-bottom: 8px; font-size: 1.1em; 
         }
-        .gemini-content p { margin-bottom: 10px; }
-        .gemini-content strong { color: #e74c3c; } 
-        [data-theme="dark"] .gemini-content strong { color: #ff6b6b; }
+        .-content p { margin-bottom: 10px; }
+        .-content strong { color: #e74c3c; } 
+        [data-theme="dark"] .-content strong { color: #ff6b6b; }
         
-        .gemini-content ul { padding-left: 20px; margin-bottom: 10px; }
+        .-content ul { padding-left: 20px; margin-bottom: 10px; }
 
         .ai-loading { text-align: center; padding: 20px; font-style: italic; color: #888; display: none; }
         .ai-spinner {
             display: inline-block; width: 20px; height: 20px;
-            border: 3px solid rgba(128,128,128,0.2); border-top: 3px solid var(--gemini-title-border);
+            border: 3px solid rgba(128,128,128,0.2); border-top: 3px solid var(---title-border);
             border-radius: 50%; animation: spin 1s linear infinite; margin-right: 10px; vertical-align: middle;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
@@ -307,29 +307,297 @@
             .action-area { grid-template-columns: 1fr; }
         }
     </style>
+
+    <style>
+      :root {
+        --bg: #eef5f1; --text: #243936; --primary: #315f58; --accent: #6b9c8b;
+        --glass-bg: rgba(255,255,255,.96); --glass-border: 1px solid #dce9e2;
+        --glass-shadow: 0 14px 36px rgba(38,77,66,.08);
+        --input-bg: #f9fcfa; --input-border: #d5e3dc; --input-text: #263b36;
+        --nav-btn-bg: #f0f7f3; --nav-btn-color: #78a393;
+        --highlight-color: #f5d76e77; --element-height: 54px;
+      }
+      [data-theme="dark"] {
+        --bg: #101e1c; --text: #e4efea; --primary: #a4d0bd; --accent: #89baa6;
+        --glass-bg: #1b2d29; --glass-border: 1px solid #344b43;
+        --glass-shadow: 0 14px 36px rgba(0,0,0,.24);
+        --input-bg: #213630; --input-border: #425c52; --input-text: #f1f7f3;
+        --nav-btn-bg: #213630; --nav-btn-color: #8bb9a5; --highlight-color: #c7872877;
+      }
+      body { background:radial-gradient(ellipse at 12% 0%,#d9eee4 0,transparent 38%),var(--bg); color:var(--text); padding:clamp(14px,3vw,34px) 18px 60px; }
+      [data-theme="dark"] body { background:radial-gradient(ellipse at 12% 0%,#1b3931 0,transparent 38%),var(--bg); }
+      .container { max-width:980px; }
+      .glass-card,.scripture-card,.-section { background:var(--glass-bg); border:var(--glass-border); box-shadow:var(--glass-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; border-radius:24px; }
+      .main-control-card { padding:clamp(22px,4vw,38px); }
+      .eyebrow { text-align:center; color:var(--accent); font-size:.78rem; letter-spacing:.14em; font-weight:800; margin:2px 0 8px; }
+      h1 { color:var(--text); font-size:clamp(1.8rem,4vw,2.35rem); letter-spacing:-.04em; margin:0 0 14px; }
+      .subtitle { color:var(--accent); font-weight:600; }
+      .lang-btn,.setting-btn { border-radius:12px; min-height:44px; transition:transform .18s,box-shadow .18s,background .18s; }
+      .lang-btn:hover,.setting-btn:hover,.tool-btn:hover { transform:translateY(-1px); box-shadow:0 5px 14px #315f5817; }
+      .lang-btn.active { background:var(--primary); }
+      .tools-row { margin-top:22px; }
+      .search-input,select,.tool-btn { border-radius:14px; }
+      .controls-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+      #bookSelect,#chapterSelect { grid-column:auto; }
+      .verse-group,.nav-row { grid-column:1/-1; }
+      .read-btn,.nav-btn { border-radius:14px; }
+      .read-btn { background:linear-gradient(135deg,#3b7469,#315f58); }
+      .nav-btn { min-width:56px; background:#d9e9e1; color:#315f58; }
+      [data-theme="dark"] .nav-btn { background:#35564c; color:#f0f7f3; }
+      .scripture-card { padding:clamp(20px,4vw,36px); border-left:5px solid var(--accent); }
+      .ref-title { color:var(--primary); font-size:1.4rem; border-bottom-color:#dce9e2; }
+      [data-theme="dark"] .ref-title { border-bottom-color:#344b43; }
+      .scripture-text { font-family:Georgia,"Noto Serif TC","Songti TC",serif; font-size:var(--scripture-size); line-height:1.95; letter-spacing:.015em; }
+      .verse-num { color:var(--accent); font-weight:700; }
+      .action-area { gap:12px; }
+      .glass-btn { min-height:58px; border-radius:16px; box-shadow:none; }
+      .ai-btn { background:linear-gradient(135deg,#e69a48,#cd6f3c); }
+      .tts-btn { background:linear-gradient(135deg,#56a992,#358a78); }
+      .copy-btn { background:linear-gradient(135deg,#8893c7,#6973aa); }
+      .context-btn { border-radius:14px; background:linear-gradient(135deg,#5b9d92,#477e73); }
+      .reading-position { color:#58756a; }
+      [data-theme="dark"] .reading-position { color:#c0d8cd; }
+      .focus-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 18px; }
+      #focusReference { flex:1; text-align:center; color:var(--accent); font-weight:700; }
+      .focus-nav,.focus-exit,.bookmark-current,.bookmark-item button { border:1px solid var(--input-border); background:var(--input-bg); color:var(--primary); border-radius:11px; padding:9px 13px; font:inherit; cursor:pointer; }
+      .focus-exit { display:none; }
+      body.focus-mode .main-control-card { display:none; }
+      body.focus-mode .focus-exit { display:inline-block; }
+      .personal-panel { margin:18px 0 24px; border:1px solid var(--input-border); border-radius:18px; background:color-mix(in srgb,var(--glass-bg) 92%,var(--accent)); overflow:hidden; }
+      .personal-panel summary { cursor:pointer; padding:16px 18px; color:var(--primary); font-weight:750; list-style:none; }
+      .personal-panel summary::-webkit-details-marker { display:none; }
+      .personal-panel summary:after { content:"＋"; float:right; color:var(--accent); }
+      .personal-panel[open] summary:after { content:"−"; }
+      .local-only { float:right; margin-right:10px; font-size:.78rem; color:var(--accent); font-weight:500; }
+      .personal-content { padding:0 18px 18px; }
+      .personal-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 14px; }
+      .bookmark-current { font-weight:700; }
+      .bookmark-current.is-saved { color:#9b6b16; background:#fff6d9; border-color:#e8d28c; }
+      .note-status,.bookmark-empty { color:#71857c; font-size:.9rem; }
+      .note-label,.saved-heading { display:block; margin:14px 0 8px; font-weight:700; color:var(--primary); }
+      #passageNote { width:100%; box-sizing:border-box; resize:vertical; border:1px solid var(--input-border); border-radius:14px; padding:13px 15px; background:var(--input-bg); color:var(--input-text); font:inherit; line-height:1.6; }
+      .bookmark-list { display:grid; gap:8px; }
+      .bookmark-item { display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:12px; background:rgba(107,156,139,.10); }
+      .bookmark-ref { flex:1; font-weight:650; }
+      .bookmark-item button { padding:7px 11px; }
+      .bookmark-item .remove-bookmark { font-size:1.2rem; padding:4px 10px; }
+      @media(max-width:640px) {
+        body { padding:12px 10px 36px; }
+        .main-control-card,.scripture-card { border-radius:19px; }
+        .controls-grid { grid-template-columns:1fr; }
+        #bookSelect,#chapterSelect { grid-column:1/-1; }
+        .action-area { grid-template-columns:1fr; gap:8px; }
+        .glass-btn { min-height:48px; }
+        .focus-bar { flex-wrap:wrap; }
+        #focusReference { order:-1; flex-basis:100%; }
+        .local-only { float:none; display:block; margin:5px 0 0; }
+        .personal-panel summary { line-height:1.4; }
+        .bookmark-item { flex-wrap:wrap; }
+      }
+    </style>
+
+    <style>
+      :root {
+        --bg:#fbf4ea; --text:#3b3935; --primary:#4a4843; --accent:#82796d;
+        --glass-bg:#fffaf3; --glass-border:1px solid #eadfd2; --glass-shadow:0 4px 18px rgba(89,68,47,.045);
+        --input-bg:#fffdf9; --input-border:#dfd5ca; --input-text:#373530;
+        --nav-btn-bg:#fffaf3; --nav-btn-color:#e5ded5; --highlight-color:#f1cf7555;
+      }
+      [data-theme="dark"] {
+        --bg:#1e1c19; --text:#eee9e1; --primary:#f0e8dc; --accent:#c6b9a9;
+        --glass-bg:#292621; --glass-border:1px solid #49433b; --glass-shadow:0 5px 18px rgba(0,0,0,.2);
+        --input-bg:#302d28; --input-border:#514b42; --input-text:#f6f2eb;
+        --nav-btn-bg:#302d28; --nav-btn-color:#514b42; --highlight-color:#ad7a3055;
+      }
+      body { background:var(--bg); color:var(--text); padding:10px 12px 48px; }
+      .container { max-width:900px; }
+      .glass-card,.scripture-card,.-section { background:var(--glass-bg); border:var(--glass-border); box-shadow:var(--glass-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; border-radius:16px; }
+      .main-control-card { padding:12px 16px 14px; margin-bottom:12px; }
+      h1 { text-align:left; color:var(--text); font-size:1.1rem; margin:0; }
+      .lang-switch-row { margin:0; gap:3px; justify-content:flex-end; flex-wrap:nowrap; }
+      .lang-btn { min-height:32px; padding:4px 10px; border-radius:999px; font-size:.82rem; }
+      .more-menu { position:relative; }
+      .more-menu summary { display:grid; place-items:center; width:32px; height:32px; list-style:none; cursor:pointer; border:1px solid var(--input-border); border-radius:50%; color:var(--text); font-size:1.2rem; line-height:1; }
+      .more-menu summary::-webkit-details-marker { display:none; }
+      .more-menu a { position:absolute; z-index:5; right:0; top:38px; width:max-content; padding:10px 13px; border:1px solid var(--input-border); border-radius:12px; background:var(--glass-bg); color:var(--text); text-decoration:none; box-shadow:var(--glass-shadow); }
+      .subtitle { margin:2px 0 7px; text-align:left; color:var(--accent); font-size:.72rem; }
+      .reading-settings { justify-content:flex-end; gap:5px; flex-wrap:nowrap; margin:0; }
+      .font-controls { gap:4px; }
+      .setting-btn { min-height:32px; min-width:34px; padding:3px 8px; border-radius:999px; font-size:.9rem; }
+      #fontSizeLabel,#readingPosition { display:none !important; }
+      .theme-toggle,.focus-toggle { min-width:34px; }
+      .loading-container { margin:7px 0; font-size:.82rem; }
+      .progress-bar { height:4px; margin-top:5px; }
+      .controls-grid { grid-template-columns:minmax(0,1fr) minmax(92px,.38fr); gap:7px; margin-top:2px; }
+      #bookSelect,#chapterSelect { grid-column:auto; }
+      select { height:42px; padding:0 10px; border-radius:11px; font-size:15px; }
+      .nav-row { margin-top:0; gap:7px; }
+      .read-btn,.nav-btn { height:42px; border-radius:11px; }
+      .read-btn { background:var(--primary); color:var(--glass-bg); }
+      .nav-btn { min-width:42px; background:var(--nav-btn-color); color:var(--text); font-size:16px; }
+      .advanced-panel { margin-top:8px; border-top:1px solid var(--glass-border); }
+      .advanced-panel summary { padding:8px 2px 2px; cursor:pointer; color:var(--accent); font-size:.84rem; list-style:none; }
+      .advanced-panel summary::-webkit-details-marker { display:none; }
+      .advanced-panel[open] summary { padding-bottom:8px; }
+      .tools-row { margin:0 0 7px; gap:7px; }
+      .search-input,.tool-btn { height:40px; border-radius:10px; }
+      .search-results { max-height:240px; margin-bottom:8px; }
+      .verse-group { display:flex; gap:7px; margin-bottom:6px; }
+      .verse-group select { flex:1; min-width:0; }
+      .scripture-card { padding:20px 22px; border-left:3px solid var(--accent); }
+      .scripture-text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size:var(--scripture-size); line-height:1.8; letter-spacing:normal; }
+      .verse-num { color:var(--accent); }
+      .focus-bar { margin-bottom:12px; }
+      .focus-nav,.focus-exit { padding:7px 10px; border-radius:10px; }
+      .personal-panel { background:var(--glass-bg); }
+      .local-only { color:var(--accent); }
+      .footer-note { color:var(--accent); }
+      @media(max-width:600px) {
+        body { padding:7px 7px 34px; }
+        .main-control-card { padding:10px 11px 12px; border-radius:14px; }
+        .controls-grid { grid-template-columns:minmax(0,1fr) 96px; gap:6px; }
+        #bookSelect,#chapterSelect { grid-column:auto; }
+        .nav-row { gap:6px; }
+        .nav-btn { min-width:38px; }
+        .read-btn,.nav-btn { height:40px; }
+        .scripture-card { padding:16px 15px; border-radius:14px; }
+        .action-area { grid-template-columns:1fr 1fr 1fr; gap:5px; margin-bottom:14px; }
+        .glass-btn { min-height:42px; padding:4px; border-radius:11px; font-size:.73rem; }
+        .focus-bar { flex-wrap:wrap; }
+        #focusReference { order:-1; flex-basis:100%; }
+        .more-menu a { right:-3px; }
+      }
+      @media(max-width:350px) {
+        .lang-btn { padding:4px 7px; }
+        .setting-btn { min-width:30px; padding:3px 6px; }
+        .reading-settings { gap:3px; }
+      }
+    </style>
+    <style>
+      :root {
+        --bg:#fbf4ea; --text:#3b3935; --primary:#4a4843; --accent:#82796d;
+        --glass-bg:#fffaf3; --glass-border:1px solid #eadfd2; --glass-shadow:0 4px 18px rgba(89,68,47,.045);
+        --input-bg:#fffdf9; --input-border:#dfd5ca; --input-text:#373530;
+        --nav-btn-bg:#fffaf3; --nav-btn-color:#e5ded5; --highlight-color:#f1cf7555;
+      }
+      [data-theme="dark"] {
+        --bg:#1e1c19; --text:#eee9e1; --primary:#f0e8dc; --accent:#c6b9a9;
+        --glass-bg:#292621; --glass-border:1px solid #49433b; --glass-shadow:0 5px 18px rgba(0,0,0,.2);
+        --input-bg:#302d28; --input-border:#514b42; --input-text:#f6f2eb;
+        --nav-btn-bg:#302d28; --nav-btn-color:#514b42; --highlight-color:#ad7a3055;
+      }
+      body { background:var(--bg); color:var(--text); padding:8px 10px 40px; }
+      .container { max-width:900px; }
+      .glass-card,.scripture-card,.-section { background:var(--glass-bg); border:var(--glass-border); box-shadow:var(--glass-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; border-radius:14px; }
+      .main-control-card { display:grid; grid-template-columns:1fr auto; align-items:center; gap:6px 10px; padding:10px 12px; margin-bottom:10px; }
+      h1 { grid-column:1; grid-row:1; text-align:left; color:var(--text); font-size:var(--scripture-size); margin:0; }
+      .lang-switch-row { grid-column:2; grid-row:1; display:flex; justify-content:flex-end; align-items:center; gap:4px; margin:0; flex-wrap:nowrap; }
+      .lang-btn { min-height:32px; padding:4px 9px; border-radius:999px; font-size:.9rem; }
+      .more-menu { position:relative; }
+      .more-menu summary { display:grid; place-items:center; width:32px; height:32px; list-style:none; cursor:pointer; border:1px solid var(--input-border); border-radius:50%; color:var(--text); font-size:.9rem; line-height:1; }
+      .more-menu summary::-webkit-details-marker { display:none; }
+      .more-menu a { position:absolute; z-index:5; right:0; top:38px; width:max-content; padding:8px 12px; border:1px solid var(--input-border); border-radius:10px; background:var(--glass-bg); color:var(--text); text-decoration:none; box-shadow:var(--glass-shadow); font-size:.9rem; }
+      .subtitle { display:none; }
+      .reading-settings { grid-column:1/-1; grid-row:2; display:flex; align-items:center; justify-content:flex-end; gap:4px; flex-wrap:nowrap; margin:0; }
+      .font-controls { gap:4px; }
+      button { font-family:inherit; font-size:.9rem !important; }
+      .setting-btn { min-height:32px; min-width:34px; padding:3px 8px; border-radius:999px; }
+      #fontSizeLabel,#readingPosition { display:none !important; }
+      .theme-toggle,.focus-toggle { min-width:34px; }
+      .loading-container { grid-column:1/-1; margin:2px 0; font-size:.8rem; }
+      .progress-bar { height:4px; margin-top:5px; }
+      .controls-grid { grid-column:1/-1; display:grid; grid-template-columns:minmax(105px,1.5fr) minmax(55px,.8fr) minmax(85px,1.2fr) 58px; gap:5px; margin-top:0; }
+      #bookSelect,#chapterSelect,#quickRangeSelect { grid-column:auto; min-width:0; }
+      select { height:40px; padding:0 8px; border-radius:10px; font-size:.9rem; }
+      .read-btn { min-width:52px; height:40px; border-radius:10px; background:var(--primary); color:var(--glass-bg); }
+      .advanced-panel { grid-column:1/-1; margin-top:0; border-top:1px solid var(--glass-border); }
+      .advanced-panel summary { padding:6px 1px 0; cursor:pointer; color:var(--accent); font-size:.84rem; list-style:none; }
+      .advanced-panel summary::-webkit-details-marker { display:none; }
+      .advanced-panel[open] summary { padding-bottom:7px; }
+      .tools-row { margin:0 0 7px; gap:6px; }
+      .search-input,.tool-btn { height:38px; border-radius:10px; }
+      .search-results { max-height:240px; margin-bottom:8px; }
+      .verse-group { display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+      .verse-group select { flex:1; min-width:0; }
+      .scripture-card { padding:18px 22px; border-left:3px solid var(--accent); }
+      .scripture-text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size:var(--scripture-size); line-height:1.8; letter-spacing:normal; }
+      .verse-num { color:var(--accent); }
+      .focus-bar { margin-bottom:12px; }
+      .focus-nav,.focus-exit { padding:7px 10px; border-radius:10px; }
+      .personal-panel { background:var(--glass-bg); }
+      .local-only,.footer-note { color:var(--accent); }
+      .footer-note { display:flex; justify-content:flex-end; gap:9px; font-size:.72rem; margin-top:12px; }
+      @media(max-width:380px) {
+        body { padding:5px 5px 28px; }
+        .main-control-card { padding:8px; gap:5px 6px; }
+        .controls-grid { grid-template-columns:minmax(92px,1.35fr) minmax(48px,.7fr) minmax(76px,1fr) 52px; gap:3px; }
+        .lang-btn { padding:4px 7px; }
+        select { padding:0 5px; font-size:.84rem; }
+        .read-btn { min-width:48px; }
+      }
+      @media(max-width:320px) {
+        .main-control-card { grid-template-columns:1fr; }
+        h1,.lang-switch-row,.reading-settings { grid-column:1; grid-row:auto; }
+        .lang-switch-row { justify-content:flex-start; }
+        .reading-settings { justify-content:flex-start; }
+        .controls-grid { grid-template-columns:1fr 70px; }
+        #quickRangeSelect { grid-column:1; }
+        .read-btn { grid-column:2; grid-row:2; }
+        #bookSelect { grid-column:1; }
+        #chapterSelect { grid-column:2; }
+      }
+    </style>
+    <style>
+      .main-control-card { grid-template-columns:1fr; gap:7px; }
+      h1 { grid-column:1/-1; grid-row:auto; text-align:left; font-size:calc(var(--scripture-size) + .3rem); }
+      .top-toolbar { grid-column:1/-1; display:flex; justify-content:flex-start; align-items:center; gap:8px; width:100%; }
+      .lang-switch-row { grid-column:auto; grid-row:auto; justify-content:flex-start; align-items:center; flex-wrap:nowrap; gap:5px; min-width:0; margin:0; }
+      .lang-btn { min-height:34px; padding:4px 9px; border-radius:999px; white-space:nowrap; }
+      .hotline-btn { background:var(--hotline-green) !important; color:#fff !important; border-color:var(--hotline-green) !important; font-weight:600; box-shadow:none; }
+      .reading-settings { grid-column:auto; grid-row:auto; justify-content:flex-start; align-items:center; flex-wrap:nowrap; gap:4px; margin:0 0 0 10px; min-width:0; }
+      .setting-btn { min-width:32px; min-height:34px; padding:3px 7px; }
+      .action-area { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+      .glass-btn { min-height:60px; padding:6px 5px; line-height:1.2; }
+      @media(max-width:600px) {
+        .top-toolbar { gap:5px; }
+        .lang-switch-row { gap:3px; }
+        .lang-btn { padding:4px 7px; }
+        .reading-settings { gap:3px; }
+        .setting-btn { min-width:31px; padding:3px 6px; }
+        .action-area { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-bottom:15px; }
+        .glass-btn { min-height:72px; padding:5px 4px; font-size:.92rem !important; }
+      }
+      @media(max-width:365px) {
+        .top-toolbar { flex-wrap:nowrap; gap:3px; }
+        .lang-switch-row { flex:0 0 auto; gap:2px; }
+        .lang-btn { padding:3px 5px; font-size:.78rem !important; }
+        .reading-settings { margin-left:auto; gap:2px; }
+        .setting-btn { min-width:27px; padding:2px 4px; }
+      }
+    </style>
 </head>
 <body>
 
 <div class="container">
-    <div class="glass-card main-control-card">
-        <h1 id="appTitle">📖 聖經研讀</h1>
+    <div class="glass-card main-control-card"><h1 id="appTitle">📖 聖經研讀</h1>
         
+        <div class="top-toolbar">
         <div class="lang-switch-row">
-            <button class="lang-btn active" id="btnZH" onclick="switchLanguage('zh')">繁體中文</button>
-            <button class="lang-btn" id="btnEN" onclick="switchLanguage('en')">English</button>
-            <button class="lang-btn hotline-btn" onclick="window.open('https://cokcok1.github.io/hotline/hotline.html', '_blank')">上帝熱線 📞</button>
+            <button class="lang-btn active" id="btnZH" onclick="switchLanguage('zh')">繁中</button>
+            <button class="lang-btn" id="btnEN" onclick="switchLanguage('en')">EN</button>
+            <button class="lang-btn hotline-btn" id="hotlineBtn" type="button" onclick="window.open('https://cokcok1.github.io/hotline/hotline.html', '_blank', 'noopener')">上帝熱線</button>
         </div>
-
-        <div class="subtitle" id="sourceLabel">資料來源：和合本繁體</div>
 
         <div class="reading-settings" aria-label="閱讀設定">
             <div class="font-controls">
                 <button class="setting-btn" type="button" id="fontDown" onclick="adjustReadingFont(-0.1)" aria-label="縮小經文字體">A−</button>
-                <span id="fontSizeLabel">字體 125%</span>
+                
                 <button class="setting-btn" type="button" id="fontUp" onclick="adjustReadingFont(0.1)" aria-label="放大經文字體">A+</button>
             </div>
-            <button class="setting-btn theme-toggle" type="button" id="themeToggle" onclick="toggleReadingTheme()">🌙 夜間模式</button>
+            <button class="setting-btn theme-toggle" type="button" id="themeToggle" onclick="toggleReadingTheme()" aria-label="夜間模式" title="夜間模式">🌙</button>
+            <button class="setting-btn focus-toggle" type="button" id="focusToggle" onclick="toggleFocusMode(true)" aria-label="專注閱讀" title="專注閱讀">⛶</button>
             <span id="readingPosition" class="reading-position" aria-live="polite">閱讀位置會自動保存</span>
+        </div>
         </div>
 
         <div id="loadingArea" class="loading-container">
@@ -337,41 +605,59 @@
             <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
         </div>
 
-        <div class="tools-row" id="toolsRow" style="display:none;">
-            <input type="text" id="searchInput" class="search-input" placeholder="輸入關鍵字 (如: 愛人如己)">
-            <button class="tool-btn search-btn" onclick="searchBible()">🔍</button>
-        </div>
-
-        <div id="searchResults" class="search-results"></div>
-
         <div id="controlGrid" class="controls-grid">
-            <select id="bookSelect" class="full-width" onchange="updateChapters()"><option>載入中...</option></select>
-            <select id="chapterSelect" class="full-width" onchange="updateStartVerses()"><option>-</option></select>
-            
-            <div class="verse-group">
-                <select id="startVerseSelect" class="full-width" onchange="updateEndVerses()"><option>-</option></select>
-                <span id="toLabel" style="display:none; padding: 0 5px;">至</span>
-                <select id="endVerseSelect" class="full-width" style="display:none;"><option>-</option></select>
-            </div>
-
-            <div class="nav-row">
-                <button class="nav-btn" id="prevBtn" onclick="prevChapter()" title="上一章">❮</button>
-                <button class="read-btn" id="readBtn" onclick="displayScripture()">閱讀經文</button>
-                <button class="nav-btn" id="nextBtn" onclick="nextChapter()" title="下一章">❯</button>
-            </div>
+            <select id="bookSelect" aria-label="書卷" onchange="updateChapters()"><option>載入中...</option></select>
+            <select id="chapterSelect" aria-label="章數" onchange="updateStartVerses()"><option>-</option></select>
+            <select id="quickRangeSelect" aria-label="經文範圍" onchange="applyQuickRange()">
+                <option value="all">整章</option>
+                <option value="custom">自選節數…</option>
+            </select>
+            <button class="read-btn" id="readBtn" onclick="displayScripture()">閱讀</button>
         </div>
+        <details class="advanced-panel">
+            <summary>🔍 搜尋經文／自選節數</summary>
+            <div class="tools-row" id="toolsRow" style="display:none;">
+                <input type="text" id="searchInput" class="search-input" placeholder="輸入關鍵字 (如: 愛人如己)">
+                <button class="tool-btn search-btn" onclick="searchBible()" aria-label="搜尋">🔍</button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+            <div class="verse-group">
+                <select id="startVerseSelect" aria-label="起始節" onchange="updateEndVerses()"><option>-</option></select>
+                <span id="toLabel" style="display:none; padding:0 2px;">至</span>
+                <select id="endVerseSelect" aria-label="結束節" style="display:none;"><option>-</option></select>
+            </div>
+        </details>
     </div>
 
     <div id="resultCard" class="scripture-card">
         
         <div id="actionArea" class="action-area">
-            <button class="glass-btn ai-btn" id="geminiBtn" onclick="callGeminiAPI()">✨ Gemini解經<br>(解經只供參考)</button>
-            <button class="glass-btn tts-btn" id="ttsBtn" onclick="toggleReadAloud()">🗣️ 廣東話朗讀</button>
-            <button class="glass-btn copy-btn" id="copyBtn" onclick="copyPrompt()">📋 僅複製指令</button>
+            <button class="glass-btn ai-btn" id="Btn" onclick="callAPI()">Gemini解經<br>(只供參考)</button>
+            <button class="glass-btn tts-btn" id="ttsBtn" onclick="toggleReadAloud()">廣東話朗讀</button>
+            <button class="glass-btn copy-btn" id="copyBtn" onclick="copyPrompt()">僅複製指令</button>
         </div>
 
+        <div class="focus-bar">
+            <button type="button" class="focus-nav" onclick="prevChapter()" aria-label="上一章">‹ 上一章</button>
+            <span id="focusReference">準備閱讀</span>
+            <button type="button" class="focus-exit" onclick="toggleFocusMode(false)">返回選章</button>
+            <button type="button" class="focus-nav" onclick="nextChapter()" aria-label="下一章">下一章 ›</button>
+        </div>
         <div class="ref-title" id="displayRef"></div>
         <div class="scripture-text" id="displayText"></div>
+        <details class="personal-panel">
+            <summary>📝 我的筆記與收藏 <span class="local-only">只儲存在這部裝置</span></summary>
+            <div class="personal-content">
+                <div class="personal-row">
+                    <button id="bookmarkCurrentBtn" class="bookmark-current" type="button" onclick="toggleCurrentBookmark()">☆ 收藏這段經文</button>
+                    <span id="noteStatus" class="note-status">筆記會按經文自動保存</span>
+                </div>
+                <label for="passageNote" class="note-label">我的讀經筆記</label>
+                <textarea id="passageNote" rows="4" placeholder="寫下今天的觀察、感受或禱告……"></textarea>
+                <div class="saved-heading">已收藏經文</div>
+                <div id="bookmarkList" class="bookmark-list"></div>
+            </div>
+        </details>
 
         <button id="contextBtn" class="context-btn" onclick="switchToWholeChapter()">📖 閱讀整章 (顯示上下文)</button>
 
@@ -385,7 +671,7 @@
             <div id="geminiResult" class="gemini-content"></div>
         </div>
 
-        <div class="footer-note" id="footerVer">Powered by Google Gemini AI. 內容只供參考 2026-12-05 (V35)</div>
+        <div class="footer-note"><span id="sourceLabel">資料來源：和合本繁體</span><span id="footerVer">V39</span></div>
     </div>
 </div>
 
@@ -402,6 +688,8 @@
     let bibleData = {}; // Stores the currently loaded bible data
     let bookOrder = []; // Stores book order for current bible
     let currentFontSize = 1.25;
+    let currentPassageRef = '';
+    let currentPassageData = null;
     
     // 語音合成全域變數
     let synth = window.speechSynthesis;
@@ -436,11 +724,18 @@
         const fontDown = document.getElementById('fontDown');
         const fontUp = document.getElementById('fontUp');
         const position = document.getElementById('readingPosition');
-        if (!label || !themeButton) return;
-        label.textContent = (currentLang === 'zh' ? '字體 ' : 'Text ') + Math.round(currentFontSize * 100) + '%';
-        themeButton.textContent = dark
-            ? (currentLang === 'zh' ? '☀️ 日間模式' : '☀️ Light mode')
-            : (currentLang === 'zh' ? '🌙 夜間模式' : '🌙 Dark mode');
+        if (!themeButton) return;
+        if (label) label.textContent = '';
+        themeButton.textContent = dark ? '☀️' : '🌙';
+        themeButton.title = dark ? (currentLang === 'zh' ? '日間模式' : 'Light mode') : (currentLang === 'zh' ? '夜間模式' : 'Dark mode');
+        themeButton.setAttribute('aria-label', themeButton.title);
+        const focusButton = document.getElementById('focusToggle');
+        if (focusButton) {
+            focusButton.title = currentLang === 'zh' ? '專注閱讀' : 'Focus reading';
+            focusButton.setAttribute('aria-label', focusButton.title);
+        }
+        document.getElementById('fontDown').title = currentLang === 'zh' ? '縮小字體' : 'Decrease text';
+        document.getElementById('fontUp').title = currentLang === 'zh' ? '放大字體' : 'Increase text';
         fontDown.setAttribute('aria-label', currentLang === 'zh' ? '縮小經文字體' : 'Decrease text size');
         fontUp.setAttribute('aria-label', currentLang === 'zh' ? '放大經文字體' : 'Increase text size');
         if (position && !position.dataset.reference) {
@@ -508,7 +803,7 @@
             readBtn: "閱讀經文",
             wholeChapterBtn: "📖 閱讀整章 (顯示上下文)",
             geminiBtn: "✨ Gemini 解經",
-            copyBtn: "📋 僅複製指令",
+            copyBtn: "僅複製指令",
             geminiHeader: "Gemini 解讀, 內容只供參考",
             loadingMsg: "正在連線 Google Gemini 思考神學意涵...",
             footer: "Powered by Google Gemini AI. 內容只供參考",
@@ -527,8 +822,8 @@
             to: "至",
             alertSearch: "請輸入搜尋關鍵字",
             alertRead: "請先閱讀經文",
-            copySuccess: "✅ 成功",
-            copyOriginal: "📋 僅複製指令"
+            copySuccess: "已複製",
+            copyOriginal: "僅複製指令"
         },
         en: {
             title: "📖 Bible Study",
@@ -537,7 +832,7 @@
             readBtn: "Read Scripture",
             wholeChapterBtn: "📖 Read Whole Chapter (Context)",
             geminiBtn: "✨ Gemini Explanation",
-            copyBtn: "📋 Copy Prompt Only",
+            copyBtn: "Copy Prompt Only",
             geminiHeader: "🤖 Explanation for reference only",
             loadingMsg: "Connecting to Gemini for insights...",
             footer: "Powered by Google Gemini AI. For reference only.",
@@ -603,19 +898,33 @@
     function updateUIText() {
         const t = i18n[currentLang];
         document.getElementById('appTitle').innerText = t.title;
-        document.getElementById('sourceLabel').innerText = t.source;
+        document.getElementById('hotlineBtn').textContent = currentLang === 'zh' ? '上帝熱線' : 'Faith line';
+                document.getElementById('sourceLabel').innerText = t.source;
+        document.querySelector('.focus-exit').textContent = currentLang === 'zh' ? '返回選章' : 'Back to chapters';
+        document.querySelectorAll('.focus-nav')[0].textContent = currentLang === 'zh' ? '‹ 上一章' : '‹ Previous';
+        document.querySelectorAll('.focus-nav')[1].textContent = currentLang === 'zh' ? '下一章 ›' : 'Next ›';
+        document.querySelector('.personal-panel summary').firstChild.textContent = currentLang === 'zh' ? '📝 我的筆記與收藏 ' : '📝 My notes and bookmarks ';
+        document.querySelector('.local-only').textContent = currentLang === 'zh' ? '只儲存在這部裝置' : 'Saved on this device';
+        document.querySelector('.note-label').textContent = currentLang === 'zh' ? '我的讀經筆記' : 'My reading notes';
+        document.getElementById('passageNote').placeholder = currentLang === 'zh' ? '寫下今天的觀察、感受或禱告……' : 'Write down an observation, reflection, or prayer…';
+        document.querySelector('.saved-heading').textContent = currentLang === 'zh' ? '已收藏經文' : 'Saved passages';
+        renderPersonalBookmarks();
         document.getElementById('searchInput').placeholder = t.searchPlaceholder;
-        document.getElementById('readBtn').innerText = t.readBtn;
+        document.getElementById('readBtn').innerText = currentLang === 'zh' ? '閱讀' : 'Read';
+        const range = document.getElementById('quickRangeSelect');
+        range.options[0].text = currentLang === 'zh' ? '整章' : 'Whole chapter';
+        range.options[1].text = currentLang === 'zh' ? '自選節數…' : 'Choose verses…';
+        document.querySelector('.advanced-panel summary').textContent = currentLang === 'zh' ? '🔍 搜尋經文／自選節數' : '🔍 Search / choose verses';
         document.getElementById('contextBtn').innerText = t.wholeChapterBtn;
         
         // 處理特殊按鈕文字
-        document.getElementById('ttsBtn').innerHTML = currentLang === 'zh' ? (synth.speaking ? '⏹️ 停止朗讀' : '🗣️ 廣東話朗讀') : (synth.speaking ? '⏹️ Stop' : '🗣️ Read Aloud');
+        document.getElementById('ttsBtn').innerHTML = currentLang === 'zh' ? (synth.speaking ? '停止朗讀' : '廣東話朗讀') : (synth.speaking ? 'Stop' : 'Read Aloud');
         
         document.getElementById('copyBtn').innerText = t.copyBtn;
         document.getElementById('geminiHeader').innerText = t.geminiHeader;
         document.getElementById('loadingMsg').innerText = t.loadingMsg;
         // V35 更新
-        document.getElementById('footerVer').innerText = `${t.footer} ${today} (V35)`;
+        document.getElementById('footerVer').innerText = 'V39';
         document.getElementById('loadingText').innerText = t.loadingText;
         document.getElementById('toLabel').innerText = t.to;
         updateReadingSettingsLabels();
@@ -826,6 +1135,33 @@
             });
         }
         updateEndVerses();
+        syncQuickRange();
+    }
+
+    function applyQuickRange() {
+        const choice = document.getElementById('quickRangeSelect').value;
+        if (choice === 'custom') {
+            const verses = bibleData[bookSel.value] && bibleData[bookSel.value][chapSel.value]
+                ? Object.keys(bibleData[bookSel.value][chapSel.value]).map(Number).sort((a,b)=>a-b) : [];
+            if (startVerSel.value === 'all' && verses.length) {
+                startVerSel.value = String(verses[0]);
+                updateEndVerses();
+            }
+            document.querySelector('.advanced-panel').open = true;
+            document.getElementById('startVerseSelect').focus();
+            return;
+        }
+        if (choice === 'all') {
+            startVerSel.value = 'all';
+            updateEndVerses();
+            return;
+        }
+    }
+
+    function syncQuickRange() {
+        const quick = document.getElementById('quickRangeSelect');
+        if (!quick || !startVerSel) return;
+        quick.value = startVerSel.value === 'all' ? 'all' : 'custom';
     }
 
     function updateEndVerses() {
@@ -834,6 +1170,7 @@
         if (startVal === "all") {
             document.getElementById('toLabel').style.display = "none";
             endVerSel.style.display = "none";
+            syncQuickRange();
             return;
         }
         document.getElementById('toLabel').style.display = "block";
@@ -853,6 +1190,7 @@
                 }
             });
         }
+        syncQuickRange();
     }
 
     function nextChapter() {
@@ -905,11 +1243,12 @@
         
         // 如果正在朗讀，切換經文時自動停止
         if (synth.speaking) synth.cancel();
-        document.getElementById('ttsBtn').innerHTML = currentLang === 'zh' ? '🗣️ 廣東話朗讀' : '🗣️ Read Aloud';
+        document.getElementById('ttsBtn').innerHTML = currentLang === 'zh' ? '廣東話朗讀' : 'Read Aloud';
         
         const book = bookSel.value;
         const chap = chapSel.value;
         const startVer = startVerSel.value;
+        syncQuickRange();
         let displayText = "";
         let refText = "";
         const contextBtn = document.getElementById('contextBtn');
@@ -945,6 +1284,10 @@
         generateHiddenPrompt(refText);
         saveLastReading(book, chap, startVer, startVer === 'all' ? null : endVerSel.value);
         updateReadingPosition(refText);
+        currentPassageRef = refText;
+        document.getElementById('focusReference').textContent = refText;
+        currentPassageData = { book, chap, start: startVer, end: startVer === 'all' ? '' : endVerSel.value };
+        updatePersonalTools();
     }
 
     function formatVerseText(text) {
@@ -983,7 +1326,7 @@
         // 如果正在朗讀，則停止
         if (synth.speaking) {
             synth.cancel();
-            btn.innerHTML = currentLang === 'zh' ? '🗣️ 廣東話朗讀' : '🗣️ Read Aloud';
+            btn.innerHTML = currentLang === 'zh' ? '廣東話朗讀' : 'Read Aloud';
             return;
         }
 
@@ -1020,17 +1363,17 @@
 
         // 當朗讀結束時，將按鈕恢復原狀
         utterance.onend = function() {
-            btn.innerHTML = currentLang === 'zh' ? '🗣️ 廣東話朗讀' : '🗣️ Read Aloud';
+            btn.innerHTML = currentLang === 'zh' ? '廣東話朗讀' : 'Read Aloud';
         };
 
         // 朗讀出錯時的保護機制
         utterance.onerror = function() {
             synth.cancel();
-            btn.innerHTML = currentLang === 'zh' ? '🗣️ 廣東話朗讀' : '🗣️ Read Aloud';
+            btn.innerHTML = currentLang === 'zh' ? '廣東話朗讀' : 'Read Aloud';
         };
 
         synth.speak(utterance);
-        btn.innerHTML = currentLang === 'zh' ? '⏹️ 停止朗讀' : '⏹️ Stop';
+        btn.innerHTML = currentLang === 'zh' ? '停止朗讀' : 'Stop';
     }
 
     function generateHiddenPrompt(ref) {
@@ -1195,7 +1538,95 @@ async function callGeminiAPI() {
             }
         }
     }
+
+    // 個人筆記與收藏只保存在本機瀏覽器
+    function readLocalList(key) {
+        try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
+    }
+    function readLocalMap(key) {
+        try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { return {}; }
+    }
+    function currentPassageKey() {
+        return currentPassageData ? [currentLang, currentPassageData.book, currentPassageData.chap, currentPassageData.start, currentPassageData.end].join('|') : '';
+    }
+    function updatePersonalTools() {
+        const note = document.getElementById('passageNote');
+        const status = document.getElementById('noteStatus');
+        const button = document.getElementById('bookmarkCurrentBtn');
+        if (!note || !currentPassageData) return;
+        const key = currentPassageKey();
+        note.value = readLocalMap('biblePersonalNotesV1')[key] || '';
+        status.textContent = '筆記會按經文自動保存';
+        const saved = readLocalList('biblePersonalBookmarksV1');
+        const found = saved.some(item => item.key === key);
+        button.textContent = found ? '★ 已收藏這段經文' : '☆ 收藏這段經文';
+        button.classList.toggle('is-saved', found);
+        renderPersonalBookmarks();
+    }
+    function toggleCurrentBookmark() {
+        if (!currentPassageData) return;
+        const key = currentPassageKey();
+        let saved = readLocalList('biblePersonalBookmarksV1');
+        if (saved.some(item => item.key === key)) {
+            saved = saved.filter(item => item.key !== key);
+        } else {
+            saved.unshift({ key, lang: currentLang, ref: currentPassageRef, ...currentPassageData });
+        }
+        try { localStorage.setItem('biblePersonalBookmarksV1', JSON.stringify(saved)); } catch (e) {}
+        updatePersonalTools();
+    }
+    function renderPersonalBookmarks() {
+        const box = document.getElementById('bookmarkList');
+        if (!box) return;
+        box.replaceChildren();
+        const saved = readLocalList('biblePersonalBookmarksV1');
+        const visible = saved.filter(item => item.lang === currentLang);
+        if (!visible.length) {
+            const empty = document.createElement('div');
+            empty.className = 'bookmark-empty';
+            empty.textContent = currentLang === 'zh' ? '收藏的經文會顯示在這裡。' : 'Your saved passages will appear here.';
+            box.appendChild(empty);
+            return;
+        }
+        visible.forEach(item => {
+            const row = document.createElement('div'); row.className = 'bookmark-item';
+            const ref = document.createElement('span'); ref.className = 'bookmark-ref'; ref.textContent = item.ref;
+            const open = document.createElement('button'); open.type = 'button'; open.textContent = currentLang === 'zh' ? '開啟' : 'Open';
+            open.onclick = () => openSavedPassage(item.key);
+            const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'remove-bookmark'; remove.textContent = '×';
+            remove.setAttribute('aria-label', currentLang === 'zh' ? '移除收藏' : 'Remove bookmark');
+            remove.onclick = () => { try { localStorage.setItem('biblePersonalBookmarksV1', JSON.stringify(readLocalList('biblePersonalBookmarksV1').filter(x => x.key !== item.key))); } catch (e) {} updatePersonalTools(); };
+            row.append(ref, open, remove); box.appendChild(row);
+        });
+    }
+    function openSavedPassage(key) {
+        const item = readLocalList('biblePersonalBookmarksV1').find(x => x.key === key);
+        if (!item || item.lang !== currentLang) return;
+        bookSel.value = item.book; updateChapters(); chapSel.value = item.chap; updateStartVerses();
+        startVerSel.value = item.start || 'all'; updateEndVerses();
+        if (item.end) endVerSel.value = item.end;
+        displayScripture();
+        document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+    }
+    function toggleFocusMode(enabled) {
+        document.body.classList.toggle('focus-mode', enabled);
+        if (enabled) document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else document.querySelector('.main-control-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.addEventListener('input', event => {
+        if (event.target.id !== 'passageNote' || !currentPassageData) return;
+        const notes = readLocalMap('biblePersonalNotesV1');
+        notes[currentPassageKey()] = event.target.value;
+        try { localStorage.setItem('biblePersonalNotesV1', JSON.stringify(notes)); } catch (e) {}
+        document.getElementById('noteStatus').textContent = currentLang === 'zh' ? '已儲存在這部裝置' : 'Saved on this device';
+    });
+
 </script>
 
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
 </body>
 </html>
