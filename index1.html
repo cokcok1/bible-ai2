@@ -717,7 +717,15 @@
         document.getElementById('appTitle').innerText = t.title;
         document.getElementById('appEyebrow').innerText = currentLang === 'zh' ? '個人讀經空間　·　慢慢讀，細細想' : 'YOUR PERSONAL BIBLE SPACE　·　READ AND REFLECT';
         document.getElementById('sourceLabel').innerText = t.source;
-        document.getElementById('focusExitLabel');
+        document.querySelector('.focus-exit').textContent = currentLang === 'zh' ? '返回選章' : 'Back to chapters';
+        document.querySelectorAll('.focus-nav')[0].textContent = currentLang === 'zh' ? '‹ 上一章' : '‹ Previous';
+        document.querySelectorAll('.focus-nav')[1].textContent = currentLang === 'zh' ? '下一章 ›' : 'Next ›';
+        document.querySelector('.personal-panel summary').firstChild.textContent = currentLang === 'zh' ? '📝 我的筆記與收藏 ' : '📝 My notes and bookmarks ';
+        document.querySelector('.local-only').textContent = currentLang === 'zh' ? '只儲存在這部裝置' : 'Saved on this device';
+        document.querySelector('.note-label').textContent = currentLang === 'zh' ? '我的讀經筆記' : 'My reading notes';
+        document.getElementById('passageNote').placeholder = currentLang === 'zh' ? '寫下今天的觀察、感受或禱告……' : 'Write down an observation, reflection, or prayer…';
+        document.querySelector('.saved-heading').textContent = currentLang === 'zh' ? '已收藏經文' : 'Saved passages';
+        renderPersonalBookmarks();
         document.getElementById('searchInput').placeholder = t.searchPlaceholder;
         document.getElementById('readBtn').innerText = t.readBtn;
         document.getElementById('contextBtn').innerText = t.wholeChapterBtn;
@@ -729,7 +737,7 @@
         document.getElementById('geminiHeader').innerText = t.geminiHeader;
         document.getElementById('loadingMsg').innerText = t.loadingMsg;
         // V35 更新
-        document.getElementById('footerVer').innerText = `${t.footer} ${today} (V35)`;
+        document.getElementById('footerVer').innerText = `${t.footer} ${today} (V36)`;
         document.getElementById('loadingText').innerText = t.loadingText;
         document.getElementById('toLabel').innerText = t.to;
         updateReadingSettingsLabels();
@@ -1060,6 +1068,7 @@
         saveLastReading(book, chap, startVer, startVer === 'all' ? null : endVerSel.value);
         updateReadingPosition(refText);
         currentPassageRef = refText;
+        document.getElementById('focusReference').textContent = refText;
         currentPassageData = { book, chap, start: startVer, end: startVer === 'all' ? '' : endVerSel.value };
         updatePersonalTools();
     }
