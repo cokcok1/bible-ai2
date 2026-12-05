@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聖經研讀・清新版 (V36)</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="bible-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="bible-icon.png">
+    <link rel="icon" type="image/png" href="bible-icon.png">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link rel="manifest" href="manifest.json">
+
+    <style>
+        :root {
+            --bg: #f4f1e8; 
+            --text: #29343d;
+            --primary: #344b5e;
+            --accent: #557f78;
+            
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.9);
+            --glass-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            
+            --input-bg: #ffffff;
+            --input-border: #cccccc;
+            --input-text: #333333;
+            --nav-btn-bg: #ffffff;
+            --nav-btn-color: #95a5a6;
+            
+            --scripture-size: 1.25rem;
+            --highlight-color: #f1c40f55;
+            --gemini-title-border: #c9984a;
+            
+            /* 新增熱線按鈕顏色 */
+            --hotline-green: #388a66;
+
+            --element-height: 52px; /* 統一高度 */
+        }
+
+        /* 深色模式 */
+        [data-theme="dark"] {
+            --bg: #111c24;
+            --text: #e2e8f0;
+            --primary: #9fc6d6;
+            --accent: #91b8ad;
+            
+            --glass-bg: rgba(30, 41, 59, 0.85); 
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            
+            --input-bg: #1e293b;
+            --input-border: #475569;
+            --input-text: #ffffff;
+            --nav-btn-bg: #1e293b;
+            --nav-btn-color: #94a3b8;
+            
+            --highlight-color: #d9770688;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+            color: var(--text);
+            padding-bottom: 120px;
+            -webkit-text-size-adjust: 100%;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        
+        h1 { text-align: center; color: var(--primary); font-size: 1.5rem; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #888; font-size: 0.9rem; margin-bottom: 15px; }
+
+        /* 語言切換按鈕區 */
+        .lang-switch-row {
+            display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;
+        }
+        .lang-btn {
+            padding: 5px 15px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            display: flex; align-items: center;
+        }
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* 上帝熱線按鈕樣式 */
+        .hotline-btn {
+            background-color: var(--hotline-green) !important;
+            color: white !important;
+            border-color: var(--hotline-green) !important;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(39, 174, 96, 0.3);
+        }
+        .hotline-btn:active {
+            transform: translateY(2px);
+            opacity: 0.9;
+        }
+
+        /* 載入狀態 */
+        .loading-container { text-align: center; margin: 10px 0 20px 0; }
+        .progress-bar { width: 100%; height: 10px; background: #ddd; border-radius: 5px; overflow: hidden; margin-top: 10px; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s; }
+
+        /* 通用卡片 */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* 工具列 */
+        .tools-row { 
+            display: flex; gap: 10px; margin-bottom: 15px; align-items: center;
+        }
+        .search-input {
+            flex-grow: 1; height: var(--element-height); padding: 0 12px;
+            border: 1px solid var(--input-border); border-radius: 8px; font-size: 16px;
+            background: var(--input-bg); color: var(--input-text); box-sizing: border-box;
+        }
+        .tool-btn {
+            min-width: 44px; height: var(--element-height);
+            border: 1px solid var(--input-border); border-radius: 8px; 
+            background: var(--input-bg); color: var(--text);
+            font-weight: bold; font-size: 1.1rem;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s; box-sizing: border-box;
+        }
+        .tool-btn:active { transform: scale(0.95); opacity: 0.8; }
+        .search-btn { background: var(--primary); color: white; border: none; }
+
+        /* 搜尋結果區 */
+        .search-results {
+            max-height: 300px; overflow-y: auto; display: none;
+            background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px;
+            margin-bottom: 15px; padding: 10px; color: var(--text);
+        }
+        .result-item { padding: 10px; border-bottom: 1px solid var(--glass-border); cursor: pointer; }
+        .result-item:hover { background: rgba(128, 128, 128, 0.1); }
+        .result-ref { font-weight: bold; color: var(--accent); display: block; margin-bottom: 4px; }
+        .result-text { font-size: 0.9rem; opacity: 0.8; line-height: 1.5; }
+
+        /* 控制面板網格 */
+        .controls-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+            opacity: 0.5; pointer-events: none; transition: opacity 0.3s;
+        }
+        .controls-grid.active { opacity: 1; pointer-events: all; }
+        
+        .full-width { grid-column: 1 / -1; }
+        .verse-group { display: flex; align-items: center; gap: 5px; grid-column: 1 / -1; }
+        
+        select {
+            height: var(--element-height); padding: 0 12px;
+            border: 1px solid var(--input-border); border-radius: 8px;
+            font-size: 16px; width: 100%; 
+            background: var(--input-bg); color: var(--input-text); box-sizing: border-box;
+        }
+
+        .nav-row { grid-column: 1 / -1; display: flex; gap: 10px; margin-top: 5px; }
+        
+        /* 統一按鈕高度 */
+        .read-btn, .nav-btn, .ai-btn, .tts-btn, .copy-btn, .context-btn {
+            height: var(--element-height); box-sizing: border-box;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .read-btn {
+            flex-grow: 2; background-color: var(--primary); color: white; border: none;
+            border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;
+        }
+        .read-btn:hover { opacity: 0.9; }
+
+        .nav-btn {
+            flex-grow: 0; min-width: 60px;
+            background-color: var(--nav-btn-color); color: white; border: none;
+            border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer;
+        }
+        .nav-btn:hover { opacity: 0.8; }
+
+        /* 經文卡片 */
+        .scripture-card {
+            background: var(--glass-bg); padding: 25px; border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px;
+            display: none; 
+            border-left: 5px solid var(--accent);
+            position: relative;
+        }
+
+        /* 功能按鈕區 */
+        .action-area { 
+            display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; 
+            align-items: stretch;
+        }
+        
+        .glass-btn {
+            width: 100%; padding: 5px; border-radius: 10px; border: none;
+            color: white; font-weight: 600; font-size: 0.85rem;
+            cursor: pointer; transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            white-space: normal; line-height: 1.2; text-align: center;
+        }
+        .glass-btn:active { transform: translateY(2px); }
+
+        .ai-btn { background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); }
+        .tts-btn { background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%); }
+        .copy-btn { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); }
+
+        .ref-title {
+            font-size: 1.3rem; font-weight: bold; color: var(--accent);
+            margin-bottom: 15px; border-bottom: 2px solid rgba(128,128,128,0.2); padding-bottom: 10px;
+        }
+        .scripture-text {
+            font-size: var(--scripture-size); 
+            line-height: 1.8; white-space: pre-wrap; color: var(--text);
+            margin-bottom: 20px;
+        }
+        .verse-num { color: #888; font-weight: normal; font-size: 0.8em; margin-right: 4px; }
+
+        /* 閱讀整章按鈕 */
+        .context-btn {
+            width: 100%; margin-top: 10px; margin-bottom: 20px; border-radius: 10px; border: none;
+            color: white; font-weight: bold; font-size: 1rem; cursor: pointer;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+            display: none;
+        }
+        .context-btn:active { transform: translateY(2px); }
+
+        /* Gemini 區塊 */
+        .gemini-section {
+            display: none; 
+            background: var(--glass-bg);
+            padding: 25px; border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid var(--glass-border); 
+            margin-top: 20px; color: var(--text);
+        }
+        .gemini-header {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 1.2rem; font-weight: bold; color: var(--text);
+            margin-bottom: 10px; border-bottom: 2px solid var(--gemini-title-border); padding-bottom: 10px;
+        }
+        .gemini-content { font-size: 1.05rem; line-height: 1.7; color: var(--text); opacity: 0.9; }
+        .gemini-content h1, .gemini-content h2, .gemini-content h3 { 
+            color: var(--primary); margin-top: 15px; margin-bottom: 8px; font-size: 1.1em; 
+        }
+        .gemini-content p { margin-bottom: 10px; }
+        .gemini-content strong { color: #e74c3c; } 
+        [data-theme="dark"] .gemini-content strong { color: #ff6b6b; }
+        
+        .gemini-content ul { padding-left: 20px; margin-bottom: 10px; }
+
+        .ai-loading { text-align: center; padding: 20px; font-style: italic; color: #888; display: none; }
+        .ai-spinner {
+            display: inline-block; width: 20px; height: 20px;
+            border: 3px solid rgba(128,128,128,0.2); border-top: 3px solid var(--gemini-title-border);
+            border-radius: 50%; animation: spin 1s linear infinite; margin-right: 10px; vertical-align: middle;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .reading-settings {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            flex-wrap: wrap; margin: 0 auto 15px; color: var(--text);
+        }
+        .font-controls { display: flex; align-items: center; gap: 8px; }
+        .setting-btn {
+            min-height: 42px; min-width: 46px; padding: 6px 12px;
+            border: 1px solid var(--input-border); border-radius: 9px;
+            background: var(--input-bg); color: var(--text); font-size: 1rem;
+            font-weight: 600; cursor: pointer;
+        }
+        .setting-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+        .setting-btn:active { transform: scale(0.97); }
+        .theme-toggle { border-color: var(--accent); }
+        .reading-position {
+            flex-basis: 100%; text-align: center; min-height: 1.2em;
+            color: #66757f; font-size: 0.9rem;
+        }
+        [data-theme="dark"] .reading-position { color: #bdcbd1; }
+        [data-theme="dark"] .verse-num { color: #b5c2c8; }
+
+        .footer-note {
+            text-align: right; font-size: 0.75rem; color: #888;
+            border-top: 1px solid rgba(128,128,128,0.1); padding-top: 10px; font-style: italic;
+        }
+
+        @media (max-width: 600px) { 
+            .controls-grid { grid-template-columns: 1fr; } 
+            .action-area { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <style>
+      :root {
+        --bg: #eef5f1; --text: #243936; --primary: #315f58; --accent: #6b9c8b;
+        --glass-bg: rgba(255,255,255,.96); --glass-border: 1px solid #dce9e2;
+        --glass-shadow: 0 14px 36px rgba(38,77,66,.08);
+        --input-bg: #f9fcfa; --input-border: #d5e3dc; --input-text: #263b36;
+        --nav-btn-bg: #f0f7f3; --nav-btn-color: #78a393;
+        --highlight-color: #f5d76e77; --element-height: 54px;
+      }
+      [data-theme="dark"] {
+        --bg: #101e1c; --text: #e4efea; --primary: #a4d0bd; --accent: #89baa6;
+        --glass-bg: #1b2d29; --glass-border: 1px solid #344b43;
+        --glass-shadow: 0 14px 36px rgba(0,0,0,.24);
+        --input-bg: #213630; --input-border: #425c52; --input-text: #f1f7f3;
+        --nav-btn-bg: #213630; --nav-btn-color: #8bb9a5; --highlight-color: #c7872877;
+      }
+      body { background:radial-gradient(ellipse at 12% 0%,#d9eee4 0,transparent 38%),var(--bg); color:var(--text); padding:clamp(14px,3vw,34px) 18px 60px; }
+      [data-theme="dark"] body { background:radial-gradient(ellipse at 12% 0%,#1b3931 0,transparent 38%),var(--bg); }
+      .container { max-width:980px; }
+      .glass-card,.scripture-card,.gemini-section { background:var(--glass-bg); border:var(--glass-border); box-shadow:var(--glass-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; border-radius:24px; }
+      .main-control-card { padding:clamp(22px,4vw,38px); }
+      .eyebrow { text-align:center; color:var(--accent); font-size:.78rem; letter-spacing:.14em; font-weight:800; margin:2px 0 8px; }
+      h1 { color:var(--text); font-size:clamp(1.8rem,4vw,2.35rem); letter-spacing:-.04em; margin:0 0 14px; }
+      .subtitle { color:var(--accent); font-weight:600; }
+      .lang-btn,.setting-btn { border-radius:12px; min-height:44px; transition:transform .18s,box-shadow .18s,background .18s; }
+      .lang-btn:hover,.setting-btn:hover,.tool-btn:hover { transform:translateY(-1px); box-shadow:0 5px 14px #315f5817; }
+      .lang-btn.active { background:var(--primary); }
+      .tools-row { margin-top:22px; }
+      .search-input,select,.tool-btn { border-radius:14px; }
+      .controls-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+      #bookSelect,#chapterSelect { grid-column:auto; }
+      .verse-group,.nav-row { grid-column:1/-1; }
+      .read-btn,.nav-btn { border-radius:14px; }
+      .read-btn { background:linear-gradient(135deg,#3b7469,#315f58); }
+      .nav-btn { min-width:56px; background:#d9e9e1; color:#315f58; }
+      [data-theme="dark"] .nav-btn { background:#35564c; color:#f0f7f3; }
+      .scripture-card { padding:clamp(20px,4vw,36px); border-left:5px solid var(--accent); }
+      .ref-title { color:var(--primary); font-size:1.4rem; border-bottom-color:#dce9e2; }
+      [data-theme="dark"] .ref-title { border-bottom-color:#344b43; }
+      .scripture-text { font-family:Georgia,"Noto Serif TC","Songti TC",serif; font-size:var(--scripture-size); line-height:1.95; letter-spacing:.015em; }
+      .verse-num { color:var(--accent); font-weight:700; }
+      .action-area { gap:12px; }
+      .glass-btn { min-height:58px; border-radius:16px; box-shadow:none; }
+      .ai-btn { background:linear-gradient(135deg,#e69a48,#cd6f3c); }
+      .tts-btn { background:linear-gradient(135deg,#56a992,#358a78); }
+      .copy-btn { background:linear-gradient(135deg,#8893c7,#6973aa); }
+      .context-btn { border-radius:14px; background:linear-gradient(135deg,#5b9d92,#477e73); }
+      .reading-position { color:#58756a; }
+      [data-theme="dark"] .reading-position { color:#c0d8cd; }
+      .focus-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 18px; }
+      #focusReference { flex:1; text-align:center; color:var(--accent); font-weight:700; }
+      .focus-nav,.focus-exit,.bookmark-current,.bookmark-item button { border:1px solid var(--input-border); background:var(--input-bg); color:var(--primary); border-radius:11px; padding:9px 13px; font:inherit; cursor:pointer; }
+      .focus-exit { display:none; }
+      body.focus-mode .main-control-card { display:none; }
+      body.focus-mode .focus-exit { display:inline-block; }
+      .personal-panel { margin:18px 0 24px; border:1px solid var(--input-border); border-radius:18px; background:color-mix(in srgb,var(--glass-bg) 92%,var(--accent)); overflow:hidden; }
+      .personal-panel summary { cursor:pointer; padding:16px 18px; color:var(--primary); font-weight:750; list-style:none; }
+      .personal-panel summary::-webkit-details-marker { display:none; }
+      .personal-panel summary:after { content:"＋"; float:right; color:var(--accent); }
+      .personal-panel[open] summary:after { content:"−"; }
+      .local-only { float:right; margin-right:10px; font-size:.78rem; color:var(--accent); font-weight:500; }
+      .personal-content { padding:0 18px 18px; }
+      .personal-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 14px; }
+      .bookmark-current { font-weight:700; }
+      .bookmark-current.is-saved { color:#9b6b16; background:#fff6d9; border-color:#e8d28c; }
+      .note-status,.bookmark-empty { color:#71857c; font-size:.9rem; }
+      .note-label,.saved-heading { display:block; margin:14px 0 8px; font-weight:700; color:var(--primary); }
+      #passageNote { width:100%; box-sizing:border-box; resize:vertical; border:1px solid var(--input-border); border-radius:14px; padding:13px 15px; background:var(--input-bg); color:var(--input-text); font:inherit; line-height:1.6; }
+      .bookmark-list { display:grid; gap:8px; }
+      .bookmark-item { display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:12px; background:rgba(107,156,139,.10); }
+      .bookmark-ref { flex:1; font-weight:650; }
+      .bookmark-item button { padding:7px 11px; }
+      .bookmark-item .remove-bookmark { font-size:1.2rem; padding:4px 10px; }
+      @media(max-width:640px) {
+        body { padding:12px 10px 36px; }
+        .main-control-card,.scripture-card { border-radius:19px; }
+        .controls-grid { grid-template-columns:1fr; }
+        #bookSelect,#chapterSelect { grid-column:1/-1; }
+        .action-area { grid-template-columns:1fr; gap:8px; }
+        .glass-btn { min-height:48px; }
+        .focus-bar { flex-wrap:wrap; }
+        #focusReference { order:-1; flex-basis:100%; }
+        .local-only { float:none; display:block; margin:5px 0 0; }
+        .personal-panel summary { line-height:1.4; }
+        .bookmark-item { flex-wrap:wrap; }
+      }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <div class="glass-card main-control-card">
+        <div class="eyebrow" id="appEyebrow">個人讀經空間　·　慢慢讀，細細想</div>
+        <h1 id="appTitle">📖 聖經研讀</h1>
+        
+        <div class="lang-switch-row">
+            <button class="lang-btn active" id="btnZH" onclick="switchLanguage('zh')">繁體中文</button>
+            <button class="lang-btn" id="btnEN" onclick="switchLanguage('en')">English</button>
+            <button class="lang-btn hotline-btn" onclick="window.open('https://cokcok1.github.io/hotline/hotline.html', '_blank')">上帝熱線 📞</button>
+        </div>
+
+        <div class="subtitle" id="sourceLabel">資料來源：和合本繁體</div>
+
+        <div class="reading-settings" aria-label="閱讀設定">
+            <div class="font-controls">
+                <button class="setting-btn" type="button" id="fontDown" onclick="adjustReadingFont(-0.1)" aria-label="縮小經文字體">A−</button>
+                <span id="fontSizeLabel">字體 125%</span>
+                <button class="setting-btn" type="button" id="fontUp" onclick="adjustReadingFont(0.1)" aria-label="放大經文字體">A+</button>
+            </div>
+            <button class="setting-btn theme-toggle" type="button" id="themeToggle" onclick="toggleReadingTheme()">🌙 夜間模式</button>
+            <button class="setting-btn focus-toggle" type="button" id="focusToggle" onclick="toggleFocusMode(true)">⛶ 專注閱讀</button>
+            <span id="readingPosition" class="reading-position" aria-live="polite">閱讀位置會自動保存</span>
+        </div>
+
+        <div id="loadingArea" class="loading-container">
+            <div id="loadingText">正在下載資料庫 (4.5MB)...</div>
+            <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        </div>
+
+        <div class="tools-row" id="toolsRow" style="display:none;">
+            <input type="text" id="searchInput" class="search-input" placeholder="輸入關鍵字 (如: 愛人如己)">
+            <button class="tool-btn search-btn" onclick="searchBible()">🔍</button>
+        </div>
+
+        <div id="searchResults" class="search-results"></div>
+
+        <div id="controlGrid" class="controls-grid">
+            <select id="bookSelect" class="full-width" onchange="updateChapters()"><option>載入中...</option></select>
+            <select id="chapterSelect" class="full-width" onchange="updateStartVerses()"><option>-</option></select>
+            
+            <div class="verse-group">
+                <select id="startVerseSelect" class="full-width" onchange="updateEndVerses()"><option>-</option></select>
+                <span id="toLabel" style="display:none; padding: 0 5px;">至</span>
+                <select id="endVerseSelect" class="full-width" style="display:none;"><option>-</option></select>
+            </div>
+
+            <div class="nav-row">
+                <button class="nav-btn" id="prevBtn" onclick="prevChapter()" title="上一章">❮</button>
+                <button class="read-btn" id="readBtn" onclick="displayScripture()">閱讀經文</button>
+                <button class="nav-btn" id="nextBtn" onclick="nextChapter()" title="下一章">❯</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultCard" class="scripture-card">
+        
+        <div id="actionArea" class="action-area">
+            <button class="glass-btn ai-btn" id="geminiBtn" onclick="callGeminiAPI()">✨ Gemini解經<br>(解經只供參考)</button>
+            <button class="glass-btn tts-btn" id="ttsBtn" onclick="toggleReadAloud()">🗣️ 廣東話朗讀</button>
+            <button class="glass-btn copy-btn" id="copyBtn" onclick="copyPrompt()">📋 僅複製指令</button>
+        </div>
+
+        <div class="focus-bar">
+            <button type="button" class="focus-nav" onclick="prevChapter()" aria-label="上一章">‹ 上一章</button>
+            <span id="focusReference">準備閱讀</span>
+            <button type="button" class="focus-exit" onclick="toggleFocusMode(false)">返回選章</button>
+            <button type="button" class="focus-nav" onclick="nextChapter()" aria-label="下一章">下一章 ›</button>
+        </div>
+        <div class="ref-title" id="displayRef"></div>
+        <div class="scripture-text" id="displayText"></div>
+        <details class="personal-panel">
+            <summary>📝 我的筆記與收藏 <span class="local-only">只儲存在這部裝置</span></summary>
+            <div class="personal-content">
+                <div class="personal-row">
+                    <button id="bookmarkCurrentBtn" class="bookmark-current" type="button" onclick="toggleCurrentBookmark()">☆ 收藏這段經文</button>
+                    <span id="noteStatus" class="note-status">筆記會按經文自動保存</span>
+                </div>
+                <label for="passageNote" class="note-label">我的讀經筆記</label>
+                <textarea id="passageNote" rows="4" placeholder="寫下今天的觀察、感受或禱告……"></textarea>
+                <div class="saved-heading">已收藏經文</div>
+                <div id="bookmarkList" class="bookmark-list"></div>
+            </div>
+        </details>
+
+        <button id="contextBtn" class="context-btn" onclick="switchToWholeChapter()">📖 閱讀整章 (顯示上下文)</button>
+
+        <div id="geminiSection" class="gemini-section">
+            <div class="gemini-header">
+                <span id="geminiHeader">Gemini 解讀</span>
+            </div>
+            <div id="aiLoading" class="ai-loading">
+                <div class="ai-spinner"></div> <span id="loadingMsg">正在連線 Google Gemini...</span>
+            </div>
+            <div id="geminiResult" class="gemini-content"></div>
+        </div>
+
+        <div class="footer-note" id="footerVer">Powered by Google Gemini AI. 內容只供參考 2026-12-05 (V36)</div>
+    </div>
+</div>
+
+<textarea id="hiddenPrompt" style="display:none;"></textarea>
+
+<script>
+    // --- Configuration ---
+    const GEMINI_API_URL = 'https://little-thunder-4b7b.imsklam1.workers.dev';
+    const BIBLE_URL_ZH = 'https://cokcok1.github.io/bible-ai/chinese_union_trad_trad.txt';
+    const BIBLE_URL_EN = 'https://cokcok1.github.io/bible-ai/kjv.txt';
+    
+    // --- Global State ---
+    let currentLang = 'zh'; // 'zh' or 'en'
+    let bibleData = {}; // Stores the currently loaded bible data
+    let bookOrder = []; // Stores book order for current bible
+    let currentFontSize = 1.25;
+    let currentPassageRef = '';
+    let currentPassageData = null;
+    
+    // 語音合成全域變數
+    let synth = window.speechSynthesis;
+    let availableVoices = [];
+
+    // --- Personal reading preferences ---
+    function saveReadingPreferences() {
+        try {
+            localStorage.setItem('bibleStudyPreferences', JSON.stringify({
+                fontSize: currentFontSize,
+                theme: document.documentElement.getAttribute('data-theme') || 'light'
+            }));
+        } catch (e) { /* Keep reading available if storage is disabled. */ }
+    }
+
+    function loadReadingPreferences() {
+        try {
+            const prefs = JSON.parse(localStorage.getItem('bibleStudyPreferences') || '{}');
+            if (Number.isFinite(Number(prefs.fontSize))) currentFontSize = Math.min(2, Math.max(1, Number(prefs.fontSize)));
+            document.documentElement.setAttribute('data-theme', prefs.theme === 'dark' ? 'dark' : 'light');
+        } catch (e) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+        document.documentElement.style.setProperty('--scripture-size', currentFontSize + 'rem');
+        updateReadingSettingsLabels();
+    }
+
+    function updateReadingSettingsLabels() {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const label = document.getElementById('fontSizeLabel');
+        const themeButton = document.getElementById('themeToggle');
+        const fontDown = document.getElementById('fontDown');
+        const fontUp = document.getElementById('fontUp');
+        const position = document.getElementById('readingPosition');
+        if (!label || !themeButton) return;
+        label.textContent = (currentLang === 'zh' ? '字體 ' : 'Text ') + Math.round(currentFontSize * 100) + '%';
+        themeButton.textContent = dark
+            ? (currentLang === 'zh' ? '☀️ 日間模式' : '☀️ Light mode')
+            : (currentLang === 'zh' ? '🌙 夜間模式' : '🌙 Dark mode');
+        fontDown.setAttribute('aria-label', currentLang === 'zh' ? '縮小經文字體' : 'Decrease text size');
+        fontUp.setAttribute('aria-label', currentLang === 'zh' ? '放大經文字體' : 'Increase text size');
+        if (position && !position.dataset.reference) {
+            position.textContent = currentLang === 'zh' ? '閱讀位置會自動保存' : 'Reading position saves automatically';
+        }
+    }
+
+    function adjustReadingFont(change) {
+        currentFontSize = Math.round(Math.min(2, Math.max(1, currentFontSize + change)) * 100) / 100;
+        document.documentElement.style.setProperty('--scripture-size', currentFontSize + 'rem');
+        updateReadingSettingsLabels();
+        saveReadingPreferences();
+    }
+
+    function toggleReadingTheme() {
+        const root = document.documentElement;
+        root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        updateReadingSettingsLabels();
+        saveReadingPreferences();
+    }
+
+    function updateReadingPosition(reference) {
+        const position = document.getElementById('readingPosition');
+        if (!position) return;
+        position.dataset.reference = reference || '';
+        position.textContent = reference
+            ? (currentLang === 'zh' ? '上次閱讀：' : 'Last read: ') + reference
+            : (currentLang === 'zh' ? '閱讀位置會自動保存' : 'Reading position saves automatically');
+    }
+
+    function saveLastReading(book, chapter, startVerse, endVerse) {
+        try {
+            localStorage.setItem('bibleStudyLastReading_' + currentLang, JSON.stringify({
+                book, chapter: Number(chapter), start: startVerse, end: endVerse
+            }));
+        } catch (e) { /* Keep reading available if storage is disabled. */ }
+    }
+
+    function restoreLastReading() {
+        try {
+            const saved = JSON.parse(localStorage.getItem('bibleStudyLastReading_' + currentLang) || 'null');
+            if (!saved || !bibleData[saved.book] || !bibleData[saved.book][saved.chapter]) return;
+            bookSel.value = saved.book;
+            updateChapters();
+            chapSel.value = String(saved.chapter);
+            updateStartVerses();
+            const start = saved.start == null ? 'all' : String(saved.start);
+            if (start === 'all' || bibleData[saved.book][saved.chapter][start]) {
+                startVerSel.value = start;
+                updateEndVerses();
+                if (start !== 'all' && saved.end != null && endVerSel.querySelector('option[value="' + saved.end + '"]')) {
+                    endVerSel.value = String(saved.end);
+                }
+                displayScripture();
+            }
+        } catch (e) { /* Ignore stale or unavailable saved positions. */ }
+    }
+
+    // --- Translations ---
+    const i18n = {
+        zh: {
+            title: "📖 聖經研讀",
+            source: "資料來源：和合本繁體",
+            searchPlaceholder: "輸入關鍵字 (如: 愛人如己)",
+            readBtn: "閱讀經文",
+            wholeChapterBtn: "📖 閱讀整章 (顯示上下文)",
+            geminiBtn: "✨ Gemini 解經",
+            copyBtn: "📋 僅複製指令",
+            geminiHeader: "Gemini 解讀, 內容只供參考",
+            loadingMsg: "正在連線 Google Gemini 思考神學意涵...",
+            footer: "Powered by Google Gemini AI. 內容只供參考",
+            loadingText: "正在下載資料庫 (4.5MB)...",
+            parsingText: "解析結構中...",
+            searchLoading: "🔍 正在搜尋全本聖經...",
+            searchNoResult: "找不到關於「KEYWORD」的經文。",
+            searchResultInfo: "找到 COUNT 處經文 (點擊跳轉):",
+            closeBtn: "✕ 關閉",
+            bookLoading: "載入中...",
+            chapterPre: "第 ",
+            chapterSuf: " 章",
+            versePre: "第 ",
+            verseSuf: " 節",
+            wholeChapter: "整章 (Whole Chapter)",
+            to: "至",
+            alertSearch: "請輸入搜尋關鍵字",
+            alertRead: "請先閱讀經文",
+            copySuccess: "✅ 成功",
+            copyOriginal: "📋 僅複製指令"
+        },
+        en: {
+            title: "📖 Bible Study",
+            source: "Source: King James Bible",
+            searchPlaceholder: "Enter keyword (e.g., Love)",
+            readBtn: "Read Scripture",
+            wholeChapterBtn: "📖 Read Whole Chapter (Context)",
+            geminiBtn: "✨ Gemini Explanation",
+            copyBtn: "📋 Copy Prompt Only",
+            geminiHeader: "🤖 Explanation for reference only",
+            loadingMsg: "Connecting to Gemini for insights...",
+            footer: "Powered by Google Gemini AI. For reference only.",
+            loadingText: "Downloading Database (4.5MB)...",
+            parsingText: "Parsing structure...",
+            searchLoading: "🔍 Searching the whole Bible...",
+            searchNoResult: "No scriptures found for 'KEYWORD'.",
+            searchResultInfo: "Found COUNT scriptures (Click to jump):",
+            closeBtn: "✕ Close",
+            bookLoading: "Loading...",
+            chapterPre: "Chapter ",
+            chapterSuf: "",
+            versePre: "Verse ",
+            verseSuf: "",
+            wholeChapter: "Whole Chapter",
+            to: "to",
+            alertSearch: "Please enter a keyword",
+            alertRead: "Please select scripture first",
+            copySuccess: "✅ Success",
+            copyOriginal: "📋 Copy Prompt Only"
+        }
+    };
+
+    // --- Initialization ---
+    // 日期固定 V35
+    const today = "2026-12-05";
+    
+    // Initial Load (Default Chinese)
+    window.onload = function() {
+        loadReadingPreferences();
+        updateUIText();
+        loadBibleData(BIBLE_URL_ZH);
+    };
+
+    // --- Language Switching ---
+    function switchLanguage(lang) {
+        if (currentLang === lang) return;
+        currentLang = lang;
+        
+        // 停止朗讀避免切換語言時出錯
+        if (synth.speaking) synth.cancel();
+        
+        // Update Buttons UI
+        document.getElementById('btnZH').className = lang === 'zh' ? 'lang-btn active' : 'lang-btn';
+        document.getElementById('btnEN').className = lang === 'en' ? 'lang-btn active' : 'lang-btn';
+        
+        // Update Text
+        updateUIText();
+        
+        // Reload Bible Data
+        const url = lang === 'zh' ? BIBLE_URL_ZH : BIBLE_URL_EN;
+        
+        // Reset UI State
+        document.getElementById('loadingArea').style.display = 'block';
+        document.getElementById('controlGrid').className = 'controls-grid'; // remove active
+        document.getElementById('toolsRow').style.display = 'none';
+        document.getElementById('resultCard').style.display = 'none';
+        document.getElementById('searchResults').style.display = 'none';
+        
+        loadBibleData(url);
+    }
+
+    function updateUIText() {
+        const t = i18n[currentLang];
+        document.getElementById('appTitle').innerText = t.title;
+        document.getElementById('appEyebrow').innerText = currentLang === 'zh' ? '個人讀經空間　·　慢慢讀，細細想' : 'YOUR PERSONAL BIBLE SPACE　·　READ AND REFLECT';
+        document.getElementById('sourceLabel').innerText = t.source;
+        document.getElementById('focusExitLabel');
+        document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+        document.getElementById('readBtn').innerText = t.readBtn;
+        document.getElementById('contextBtn').innerText = t.wholeChapterBtn;
+        
+        // 處理特殊按鈕文字
+        document.getElementById('ttsBtn').innerHTML = currentLang === 'zh' ? (synth.speaking ? '⏹️ 停止朗讀' : '🗣️ 廣東話朗讀') : (synth.speaking ? '⏹️ Stop' : '🗣️ Read Aloud');
+        
+        document.getElementById('copyBtn').innerText = t.copyBtn;
+        document.getElementById('geminiHeader').innerText = t.geminiHeader;
+        document.getElementById('loadingMsg').innerText = t.loadingMsg;
+        // V35 更新
+        document.getElementById('footerVer').innerText = `${t.footer} ${today} (V35)`;
+        document.getElementById('loadingText').innerText = t.loadingText;
+        document.getElementById('toLabel').innerText = t.to;
+        updateReadingSettingsLabels();
+    }
+
+    // --- Data Loading ---
+    async function loadBibleData(url) {
+        try {
+            bibleData = {};
+            bookOrder = [];
+            
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("Network Error");
+            
+            const reader = response.body.getReader();
+            const contentLength = +response.headers.get('Content-Length');
+            let receivedLength = 0;
+            let chunks = [];
+            
+            while(true) {
+                const {done, value} = await reader.read();
+                if (done) break;
+                chunks.push(value);
+                receivedLength += value.length;
+                if (contentLength) document.getElementById('progressFill').style.width = (receivedLength / contentLength * 100) + "%";
+            }
+            
+            document.getElementById('loadingText').innerText = i18n[currentLang].parsingText;
+            let text = new TextDecoder("utf-8").decode(concatUint8Arrays(chunks));
+            parseBibleText(text);
+            
+            document.getElementById('loadingArea').style.display = 'none';
+            document.getElementById('controlGrid').className += ' active';
+            document.getElementById('toolsRow').style.display = 'flex';
+            
+            initSelectors();
+            checkUrlParams();
+            
+        } catch (e) {
+            document.getElementById('loadingText').innerText = "Error: " + e.message;
+        }
+    }
+
+    function concatUint8Arrays(arrays) {
+        let totalLength = arrays.reduce((acc, val) => acc + val.length, 0);
+        let result = new Uint8Array(totalLength);
+        let len = 0;
+        for (let arr of arrays) { result.set(arr, len); len += arr.length; }
+        return result;
+    }
+
+    function parseBibleText(rawText) {
+        const lines = rawText.split('\n');
+        const lineRegex = /^(.+?)\s+(\d+):(\d+)\s+(.*)$/;
+        lines.forEach(line => {
+            line = line.trim();
+            if (!line) return;
+            const match = line.match(lineRegex);
+            if (match) {
+                const book = match[1];
+                const chapter = parseInt(match[2]);
+                const verse = parseInt(match[3]);
+                const content = match[4];
+                if (!bibleData[book]) { bibleData[book] = {}; bookOrder.push(book); }
+                if (!bibleData[book][chapter]) { bibleData[book][chapter] = {}; }
+                bibleData[book][chapter][verse] = content;
+            }
+        });
+    }
+
+    // --- Search Logic ---
+    function searchBible() {
+        const rawKeyword = document.getElementById('searchInput').value.trim();
+        const resultsDiv = document.getElementById('searchResults');
+        const t = i18n[currentLang];
+        
+        if (!rawKeyword) { alert(t.alertSearch); return; }
+        
+        let searchKey = rawKeyword;
+        if (currentLang === 'zh') {
+            searchKey = rawKeyword.replace(/\s+/g, '');
+        } else {
+            searchKey = rawKeyword.toLowerCase();
+        }
+        
+        if (searchKey.length < 1) return;
+
+        resultsDiv.style.display = 'block';
+        resultsDiv.innerHTML = `<div style="padding:10px; color:#888;">${t.searchLoading}</div>`;
+
+        setTimeout(() => {
+            let results = [];
+            let count = 0;
+            const maxResults = 100;
+
+            for (let book of bookOrder) {
+                for (let chap in bibleData[book]) {
+                    for (let ver in bibleData[book][chap]) {
+                        const originalText = bibleData[book][chap][ver];
+                        let compareText = originalText;
+                        if (currentLang === 'zh') {
+                            compareText = originalText.replace(/\s+/g, '');
+                        } else {
+                            compareText = originalText.toLowerCase();
+                        }
+                        if (compareText.includes(searchKey)) {
+                            results.push({ book, chap, ver, text: originalText });
+                            count++;
+                            if (count >= maxResults) break;
+                        }
+                    }
+                    if (count >= maxResults) break;
+                }
+                if (count >= maxResults) break;
+            }
+
+            if (results.length === 0) {
+                const msg = t.searchNoResult.replace('KEYWORD', rawKeyword);
+                resultsDiv.innerHTML = `<div style="padding:10px; color:var(--accent);">${msg}</div>`;
+            } else {
+                const infoMsg = t.searchResultInfo.replace('COUNT', results.length + (count >= maxResults ? '+' : ''));
+                let html = `<div style="padding:10px; border-bottom:1px solid var(--glass-border); color:var(--primary);">
+                    ${infoMsg}
+                    <button style="float:right; border:none; background:none; color:var(--text); opacity:0.6; cursor:pointer;" onclick="closeSearch()">${t.closeBtn}</button>
+                </div>`;
+                
+                let highlightRegex;
+                if (currentLang === 'zh') {
+                    const escaped = searchKey.split('').map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*');
+                    highlightRegex = new RegExp(`(${escaped})`, 'g');
+                } else {
+                    const escaped = searchKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    highlightRegex = new RegExp(`(${escaped})`, 'gi');
+                }
+
+                results.forEach(res => {
+                    const highlighted = formatVerseText(res.text).replace(highlightRegex, `<span style="background:var(--highlight-color); font-weight:bold;">$1</span>`);
+                    html += `<div class="result-item" onclick="jumpToScripture('${res.book}', ${res.chap}, ${res.ver})">
+                        <span class="result-ref">${res.book} ${res.chap}:${res.ver}</span>
+                        <div class="result-text">${highlighted}</div>
+                    </div>`;
+                });
+                resultsDiv.innerHTML = html;
+            }
+        }, 50);
+    }
+
+    function closeSearch() {
+        document.getElementById('searchResults').style.display = 'none';
+    }
+
+    function jumpToScripture(book, chap, ver) {
+        bookSel.value = book;
+        updateChapters();
+        chapSel.value = chap;
+        updateStartVerses();
+        startVerSel.value = ver;
+        updateEndVerses();
+        document.getElementById('searchInput').value = '';
+        displayScripture();
+        closeSearch();
+        document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // --- UI Logic ---
+    const bookSel = document.getElementById('bookSelect');
+    const chapSel = document.getElementById('chapterSelect');
+    const startVerSel = document.getElementById('startVerseSelect');
+    const endVerSel = document.getElementById('endVerseSelect');
+
+    function initSelectors() {
+        const t = i18n[currentLang];
+        bookSel.innerHTML = "";
+        bookOrder.forEach(bk => {
+            let op = document.createElement('option');
+            op.value = bk; op.text = bk; bookSel.add(op);
+        });
+        updateChapters();
+        restoreLastReading();
+    }
+
+    function updateChapters() {
+        const t = i18n[currentLang];
+        const book = bookSel.value;
+        chapSel.innerHTML = "";
+        const chaps = Object.keys(bibleData[book]).map(Number).sort((a,b)=>a-b);
+        chaps.forEach(ch => {
+            let op = document.createElement('option');
+            op.value = ch; 
+            op.text = `${t.chapterPre}${ch}${t.chapterSuf}`; 
+            chapSel.add(op);
+        });
+        updateStartVerses();
+    }
+
+    function updateStartVerses() {
+        const t = i18n[currentLang];
+        const book = bookSel.value;
+        const chap = chapSel.value;
+        startVerSel.innerHTML = `<option value="all">${t.wholeChapter}</option>`;
+        if (bibleData[book] && bibleData[book][chap]) {
+            const verses = Object.keys(bibleData[book][chap]).map(Number).sort((a,b)=>a-b);
+            verses.forEach(v => {
+                let op = document.createElement('option');
+                op.value = v; 
+                op.text = `${t.versePre}${v}${t.verseSuf}`;
+                startVerSel.add(op);
+            });
+        }
+        updateEndVerses();
+    }
+
+    function updateEndVerses() {
+        const t = i18n[currentLang];
+        const startVal = startVerSel.value;
+        if (startVal === "all") {
+            document.getElementById('toLabel').style.display = "none";
+            endVerSel.style.display = "none";
+            return;
+        }
+        document.getElementById('toLabel').style.display = "block";
+        endVerSel.style.display = "block";
+        endVerSel.innerHTML = "";
+        const book = bookSel.value;
+        const chap = chapSel.value;
+        const startNum = parseInt(startVal);
+        if (bibleData[book] && bibleData[book][chap]) {
+            const verses = Object.keys(bibleData[book][chap]).map(Number).sort((a,b)=>a-b);
+            verses.forEach(v => {
+                if (v >= startNum) {
+                    let op = document.createElement('option');
+                    op.value = v; 
+                    op.text = `${t.versePre}${v}${t.verseSuf}`;
+                    endVerSel.add(op);
+                }
+            });
+        }
+    }
+
+    function nextChapter() {
+        const t = i18n[currentLang];
+        const currentBook = bookSel.value;
+        const currentChap = parseInt(chapSel.value);
+        if (bibleData[currentBook][currentChap + 1]) {
+            chapSel.value = currentChap + 1;
+        } else {
+            const bookIdx = bookOrder.indexOf(currentBook);
+            if (bookIdx < bookOrder.length - 1) {
+                const nextBook = bookOrder[bookIdx + 1];
+                bookSel.value = nextBook;
+                updateChapters();
+                chapSel.value = 1;
+            } else {
+                alert(currentLang === 'zh' ? "已經是最後一章了" : "This is the last chapter.");
+                return;
+            }
+        }
+        updateStartVerses(); displayScripture();
+    }
+
+    function prevChapter() {
+        const t = i18n[currentLang];
+        const currentBook = bookSel.value;
+        const currentChap = parseInt(chapSel.value);
+        if (currentChap > 1) {
+            chapSel.value = currentChap - 1;
+        } else {
+            const bookIdx = bookOrder.indexOf(currentBook);
+            if (bookIdx > 0) {
+                const prevBook = bookOrder[bookIdx - 1];
+                bookSel.value = prevBook;
+                updateChapters();
+                const chaps = Object.keys(bibleData[prevBook]).map(Number);
+                chapSel.value = Math.max(...chaps);
+            } else {
+                alert(currentLang === 'zh' ? "已經是第一章了" : "This is the first chapter.");
+                return;
+            }
+        }
+        updateStartVerses(); displayScripture();
+    }
+
+    function displayScripture() {
+        const t = i18n[currentLang];
+        document.getElementById('geminiSection').style.display = 'none';
+        document.getElementById('geminiResult').innerHTML = '';
+        
+        // 如果正在朗讀，切換經文時自動停止
+        if (synth.speaking) synth.cancel();
+        document.getElementById('ttsBtn').innerHTML = currentLang === 'zh' ? '🗣️ 廣東話朗讀' : '🗣️ Read Aloud';
+        
+        const book = bookSel.value;
+        const chap = chapSel.value;
+        const startVer = startVerSel.value;
+        let displayText = "";
+        let refText = "";
+        const contextBtn = document.getElementById('contextBtn');
+        
+        if (startVer === "all") {
+            refText = `${book} ${t.chapterPre}${chap}${t.chapterSuf}`;
+            const verses = bibleData[book][chap];
+            Object.keys(verses).map(Number).sort((a,b)=>a-b).forEach(v => {
+                displayText += `<span class='verse-num'>[${v}]</span>${formatVerseText(verses[v])}\n`;
+            });
+            contextBtn.style.display = "none";
+        } else {
+            const startNum = parseInt(startVer);
+            const endNum = parseInt(endVerSel.value);
+            if (startNum === endNum) {
+                 refText = `${book} ${t.chapterPre}${chap}${t.chapterSuf} ${t.versePre}${startNum}${t.verseSuf}`;
+            } else {
+                 refText = `${book} ${t.chapterPre}${chap}${t.chapterSuf} ${t.versePre}${startNum}-${endNum}${t.verseSuf}`;
+            }
+            for (let i = startNum; i <= endNum; i++) {
+                if (bibleData[book][chap][i]) {
+                    displayText += `<span class='verse-num'>[${i}]</span>${formatVerseText(bibleData[book][chap][i])}\n`;
+                }
+            }
+            contextBtn.style.display = "block";
+        }
+
+        document.getElementById('resultCard').style.display = 'block';
+        document.getElementById('displayRef').innerText = refText;
+        document.getElementById('displayText').innerHTML = displayText;
+        document.getElementById('actionArea').style.display = 'grid';
+
+        generateHiddenPrompt(refText);
+        saveLastReading(book, chap, startVer, startVer === 'all' ? null : endVerSel.value);
+        updateReadingPosition(refText);
+        currentPassageRef = refText;
+        currentPassageData = { book, chap, start: startVer, end: startVer === 'all' ? '' : endVerSel.value };
+        updatePersonalTools();
+    }
+
+    function formatVerseText(text) {
+        const value = String(text || '');
+        return currentLang === 'zh'
+            ? value.replace(/[\s\u3000]+/g, '')
+            : value.replace(/\s+/g, ' ').trim();
+    }
+
+    function switchToWholeChapter() {
+        startVerSel.value = 'all';
+        updateEndVerses();
+        displayScripture();
+    }
+
+    // --- 語音朗讀功能 ---
+    // 預先載入系統聲音清單 (不同瀏覽器載入時間不同)
+    function loadVoices() {
+        availableVoices = synth.getVoices();
+    }
+    loadVoices();
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function toggleReadAloud() {
+        const btn = document.getElementById('ttsBtn');
+        const textToRead = document.getElementById('displayText').innerText;
+        const t = i18n[currentLang];
+        
+        if (!textToRead) { 
+            alert(t.alertRead || "請先閱讀經文"); 
+            return; 
+        }
+
+        // 如果正在朗讀，則停止
+        if (synth.speaking) {
+            synth.cancel();
+            btn.innerHTML = currentLang === 'zh' ? '🗣️ 廣東話朗讀' : '🗣️ Read Aloud';
+            return;
+        }
+
+        // 清除經文前的數字標記 (例如 [1], [2])，讓朗讀更自然
+        const cleanText = textToRead.replace(/\[\d+\]/g, ' ');
+
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        
+        // --- 核心修改：尋找更好的聲音與調整活潑度 ---
+        if (currentLang === 'zh') {
+            utterance.lang = 'zh-HK';
+            
+            // 嘗試在系統中尋找廣東話聲音
+            const hkVoices = availableVoices.filter(v => v.lang.includes('zh-HK') || v.lang.includes('zh-yue'));
+            
+            if (hkVoices.length > 0) {
+                // 優先選擇名稱中帶有 Premium, Natural, Sin-ji (iOS), HiuMaan (微軟) 的優質聲音
+                const bestVoice = hkVoices.find(v => 
+                    v.name.includes('Premium') || 
+                    v.name.includes('Natural') || 
+                    v.name.includes('Sin-ji') || 
+                    v.name.includes('HiuMaan')
+                );
+                // 如果找到靚聲就用靚聲，否則用第一個預設廣東話聲音
+                utterance.voice = bestVoice ? bestVoice : hkVoices[0];
+            }
+        } else {
+            utterance.lang = 'en-US';
+        }
+        
+        // 增加活潑度：微調音調與語速
+        utterance.rate = 0.95;  // 0.95 比之前的 0.85 輕快，聽起來更有精神
+        utterance.pitch = 1.15; // 預設是 1.0，提高到 1.15 會讓聲音清脆、年輕一點，不再死氣沉沉
+
+        // 當朗讀結束時，將按鈕恢復原狀
+        utterance.onend = function() {
+            btn.innerHTML = currentLang === 'zh' ? '🗣️ 廣東話朗讀' : '🗣️ Read Aloud';
+        };
+
+        // 朗讀出錯時的保護機制
+        utterance.onerror = function() {
+            synth.cancel();
+            btn.innerHTML = currentLang === 'zh' ? '🗣️ 廣東話朗讀' : '🗣️ Read Aloud';
+        };
+
+        synth.speak(utterance);
+        btn.innerHTML = currentLang === 'zh' ? '⏹️ 停止朗讀' : '⏹️ Stop';
+    }
+
+    function generateHiddenPrompt(ref) {
+        let prompt = "";
+        if (currentLang === 'zh') {
+            prompt = `請用中文（繁體）並以正統基督教信仰和聖經真理為基礎，解釋聖經【${ref}】。
+
+請提供：
+- 【經文概要】概述此章內容與主要事件。
+- 【經文解釋】詳細闡述該節的含義。
+- 【神學重點】指出核心神學信息、救恩啟示及屬靈信息。
+- 【歷史文化背景】補充與理解本章相關的背景資料。
+- 【引用】列出其他聖經相關經文，並說明其關聯。
+- 【屬靈應用】提供如何將此章的信息應用於信徒生活。
+- 【默想與反思問題】提出2-3個引導思考與靈修的問題。`;
+        } else {
+            prompt = `Please provide an explanation of ${ref} in English, grounded in orthodox Christian faith and biblical truth.
+
+Please include the following: 
+- Scripture Overview: A summary of the chapter’s content and primary events.
+- Exegesis and Interpretation: A detailed breakdown and explanation of the specific verses.
+- Theological Key Points: Core theological messages, revelations of salvation, and spiritual insights.
+- Historical and Cultural Background: Contextual information essential for understanding the chapter.
+- Cross-References: A list of related scriptures with explanations of their thematic connections.
+- Spiritual Application: Practical guidance on how to apply the message to a believer’s life.
+- Meditation and Reflection Questions: 2–3 questions designed to guide personal devotion and deeper thought.`;
+        }
+        document.getElementById('hiddenPrompt').value = prompt;
+    }
+
+async function callGeminiAPI() {
+        const prompt = document.getElementById('hiddenPrompt').value;
+        const t = i18n[currentLang];
+        
+        if(!prompt) { alert(t.alertRead); return; }
+        
+        const section = document.getElementById('geminiSection');
+        const loading = document.getElementById('aiLoading');
+        const result = document.getElementById('geminiResult');
+        
+        section.style.display = 'block';
+        loading.style.display = 'block';
+        result.innerHTML = '';
+        section.scrollIntoView({ behavior: 'smooth' });
+
+        try {
+            const payload = { contents: [{ parts: [{ text: prompt }] }] };
+            const response = await fetch(GEMINI_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            // ★ 修改此處：如果失敗，讀取 Google/Cloudflare 回傳的真實錯誤內文
+            if (!response.ok) {
+                const errorBody = await response.text();
+                throw new Error(`API 錯誤 (${response.status}): ${errorBody}`);
+            }
+
+            const data = await response.json();
+            if (data.error) throw new Error(data.error.message || "Google API Error");
+            if (!data.candidates || !data.candidates[0]) throw new Error("API Response Error");
+
+            const rawMarkdown = data.candidates[0].content.parts[0].text;
+            result.innerHTML = parseMarkdown(rawMarkdown);
+        } catch (error) {
+            result.innerHTML = `<span style="color:red; font-weight:bold;">${error.message}</span>`;
+            console.error(error);
+        } finally {
+            loading.style.display = 'none';
+        }
+    }
+  
+    function parseMarkdown(text) {
+        let html = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+        html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+        html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+        html = html.replace(/^\* (.*$)/gim, '<li>$1</li>');
+        html = html.replace(/^\- (.*$)/gim, '<li>$1</li>');
+        html = html.replace(/\n{3,}/g, '\n\n');
+        html = html.replace(/(<\/h[1-3]>)\n+/g, '$1');
+        html = html.replace(/\n/g, '<br>');
+        return html;
+    }
+
+    function copyPrompt() {
+        const txt = document.getElementById('hiddenPrompt').value;
+        const t = i18n[currentLang];
+        if (!txt) return;
+        const onSuccess = () => {
+            const btn = document.getElementById('copyBtn');
+            const originalText = t.copyBtn;
+            btn.innerText = t.copySuccess;
+            btn.style.backgroundColor = "#27ae60";
+            setTimeout(() => { btn.innerText = originalText; btn.style.backgroundColor = ""; }, 2000);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(txt).then(onSuccess).catch(() => fallbackCopy(txt, onSuccess));
+        } else {
+            fallbackCopy(txt, onSuccess);
+        }
+    }
+
+    function fallbackCopy(text, callback) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "absolute";
+        textArea.style.left = "-9999px";
+        textArea.setAttribute("readonly", "");
+        document.body.appendChild(textArea);
+        if (navigator.userAgent.match(/ipad|ipod|iphone/i)) {
+            const range = document.createRange();
+            range.selectNodeContents(textArea);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            textArea.setSelectionRange(0, 999999);
+        } else {
+            textArea.select();
+        }
+        try { if (document.execCommand('copy')) callback(); } 
+        catch (err) { console.error(err); }
+        document.body.removeChild(textArea);
+    }
+
+    // --- 讀取 URL 參數並自動執行 ---
+    function checkUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        const bookParam = params.get('book'); 
+        const chapParam = params.get('chap');
+        const startParam = params.get('start');
+        const endParam = params.get('end');
+        const autoParam = params.get('auto');
+
+        if (bookParam && chapParam && bibleData[bookParam]) {
+            bookSel.value = bookParam;
+            updateChapters();
+            
+            if (bibleData[bookParam][chapParam]) {
+                chapSel.value = chapParam;
+                updateStartVerses();
+                
+                if (startParam) {
+                    if (startParam === 'all' || bibleData[bookParam][chapParam][startParam]) {
+                        startVerSel.value = startParam;
+                        updateEndVerses();
+                        if (endParam && endParam !== 'null') {
+                            endVerSel.value = endParam;
+                        }
+                    }
+                }
+                
+                displayScripture();
+
+                if (autoParam === 'gemini') {
+                    setTimeout(() => {
+                        document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+                        callGeminiAPI();
+                    }, 1000);
+                }
+            }
+        }
+    }
+
+    // 個人筆記與收藏只保存在本機瀏覽器
+    function readLocalList(key) {
+        try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
+    }
+    function readLocalMap(key) {
+        try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { return {}; }
+    }
+    function currentPassageKey() {
+        return currentPassageData ? [currentLang, currentPassageData.book, currentPassageData.chap, currentPassageData.start, currentPassageData.end].join('|') : '';
+    }
+    function updatePersonalTools() {
+        const note = document.getElementById('passageNote');
+        const status = document.getElementById('noteStatus');
+        const button = document.getElementById('bookmarkCurrentBtn');
+        if (!note || !currentPassageData) return;
+        const key = currentPassageKey();
+        note.value = readLocalMap('biblePersonalNotesV1')[key] || '';
+        status.textContent = '筆記會按經文自動保存';
+        const saved = readLocalList('biblePersonalBookmarksV1');
+        const found = saved.some(item => item.key === key);
+        button.textContent = found ? '★ 已收藏這段經文' : '☆ 收藏這段經文';
+        button.classList.toggle('is-saved', found);
+        renderPersonalBookmarks();
+    }
+    function toggleCurrentBookmark() {
+        if (!currentPassageData) return;
+        const key = currentPassageKey();
+        let saved = readLocalList('biblePersonalBookmarksV1');
+        if (saved.some(item => item.key === key)) {
+            saved = saved.filter(item => item.key !== key);
+        } else {
+            saved.unshift({ key, lang: currentLang, ref: currentPassageRef, ...currentPassageData });
+        }
+        try { localStorage.setItem('biblePersonalBookmarksV1', JSON.stringify(saved)); } catch (e) {}
+        updatePersonalTools();
+    }
+    function renderPersonalBookmarks() {
+        const box = document.getElementById('bookmarkList');
+        if (!box) return;
+        box.replaceChildren();
+        const saved = readLocalList('biblePersonalBookmarksV1');
+        const visible = saved.filter(item => item.lang === currentLang);
+        if (!visible.length) {
+            const empty = document.createElement('div');
+            empty.className = 'bookmark-empty';
+            empty.textContent = currentLang === 'zh' ? '收藏的經文會顯示在這裡。' : 'Your saved passages will appear here.';
+            box.appendChild(empty);
+            return;
+        }
+        visible.forEach(item => {
+            const row = document.createElement('div'); row.className = 'bookmark-item';
+            const ref = document.createElement('span'); ref.className = 'bookmark-ref'; ref.textContent = item.ref;
+            const open = document.createElement('button'); open.type = 'button'; open.textContent = currentLang === 'zh' ? '開啟' : 'Open';
+            open.onclick = () => openSavedPassage(item.key);
+            const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'remove-bookmark'; remove.textContent = '×';
+            remove.setAttribute('aria-label', currentLang === 'zh' ? '移除收藏' : 'Remove bookmark');
+            remove.onclick = () => { try { localStorage.setItem('biblePersonalBookmarksV1', JSON.stringify(readLocalList('biblePersonalBookmarksV1').filter(x => x.key !== item.key))); } catch (e) {} updatePersonalTools(); };
+            row.append(ref, open, remove); box.appendChild(row);
+        });
+    }
+    function openSavedPassage(key) {
+        const item = readLocalList('biblePersonalBookmarksV1').find(x => x.key === key);
+        if (!item || item.lang !== currentLang) return;
+        bookSel.value = item.book; updateChapters(); chapSel.value = item.chap; updateStartVerses();
+        startVerSel.value = item.start || 'all'; updateEndVerses();
+        if (item.end) endVerSel.value = item.end;
+        displayScripture();
+        document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+    }
+    function toggleFocusMode(enabled) {
+        document.body.classList.toggle('focus-mode', enabled);
+        if (enabled) document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else document.querySelector('.main-control-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.addEventListener('input', event => {
+        if (event.target.id !== 'passageNote' || !currentPassageData) return;
+        const notes = readLocalMap('biblePersonalNotesV1');
+        notes[currentPassageKey()] = event.target.value;
+        try { localStorage.setItem('biblePersonalNotesV1', JSON.stringify(notes)); } catch (e) {}
+        document.getElementById('noteStatus').textContent = currentLang === 'zh' ? '已儲存在這部裝置' : 'Saved on this device';
+    });
+
+</script>
+
+</body>
+</html>
