@@ -396,18 +396,96 @@
       }
     </style>
 
+    <style>
+      :root {
+        --bg:#fbf4ea; --text:#3b3935; --primary:#4a4843; --accent:#82796d;
+        --glass-bg:#fffaf3; --glass-border:1px solid #eadfd2; --glass-shadow:0 4px 18px rgba(89,68,47,.045);
+        --input-bg:#fffdf9; --input-border:#dfd5ca; --input-text:#373530;
+        --nav-btn-bg:#fffaf3; --nav-btn-color:#e5ded5; --highlight-color:#f1cf7555;
+      }
+      [data-theme="dark"] {
+        --bg:#1e1c19; --text:#eee9e1; --primary:#f0e8dc; --accent:#c6b9a9;
+        --glass-bg:#292621; --glass-border:1px solid #49433b; --glass-shadow:0 5px 18px rgba(0,0,0,.2);
+        --input-bg:#302d28; --input-border:#514b42; --input-text:#f6f2eb;
+        --nav-btn-bg:#302d28; --nav-btn-color:#514b42; --highlight-color:#ad7a3055;
+      }
+      body { background:var(--bg); color:var(--text); padding:10px 12px 48px; }
+      .container { max-width:900px; }
+      .glass-card,.scripture-card,.gemini-section { background:var(--glass-bg); border:var(--glass-border); box-shadow:var(--glass-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; border-radius:16px; }
+      .main-control-card { padding:12px 16px 14px; margin-bottom:12px; }
+      h1 { text-align:left; color:var(--text); font-size:1.1rem; margin:0; }
+      .lang-switch-row { margin:0; gap:3px; justify-content:flex-end; flex-wrap:nowrap; }
+      .lang-btn { min-height:32px; padding:4px 10px; border-radius:999px; font-size:.82rem; }
+      .more-menu { position:relative; }
+      .more-menu summary { display:grid; place-items:center; width:32px; height:32px; list-style:none; cursor:pointer; border:1px solid var(--input-border); border-radius:50%; color:var(--text); font-size:1.2rem; line-height:1; }
+      .more-menu summary::-webkit-details-marker { display:none; }
+      .more-menu a { position:absolute; z-index:5; right:0; top:38px; width:max-content; padding:10px 13px; border:1px solid var(--input-border); border-radius:12px; background:var(--glass-bg); color:var(--text); text-decoration:none; box-shadow:var(--glass-shadow); }
+      .subtitle { margin:2px 0 7px; text-align:left; color:var(--accent); font-size:.72rem; }
+      .reading-settings { justify-content:flex-end; gap:5px; flex-wrap:nowrap; margin:0; }
+      .font-controls { gap:4px; }
+      .setting-btn { min-height:32px; min-width:34px; padding:3px 8px; border-radius:999px; font-size:.9rem; }
+      #fontSizeLabel,#readingPosition { display:none !important; }
+      .theme-toggle,.focus-toggle { min-width:34px; }
+      .loading-container { margin:7px 0; font-size:.82rem; }
+      .progress-bar { height:4px; margin-top:5px; }
+      .controls-grid { grid-template-columns:minmax(0,1fr) minmax(92px,.38fr); gap:7px; margin-top:2px; }
+      #bookSelect,#chapterSelect { grid-column:auto; }
+      select { height:42px; padding:0 10px; border-radius:11px; font-size:15px; }
+      .nav-row { margin-top:0; gap:7px; }
+      .read-btn,.nav-btn { height:42px; border-radius:11px; }
+      .read-btn { background:var(--primary); color:var(--glass-bg); }
+      .nav-btn { min-width:42px; background:var(--nav-btn-color); color:var(--text); font-size:16px; }
+      .advanced-panel { margin-top:8px; border-top:1px solid var(--glass-border); }
+      .advanced-panel summary { padding:8px 2px 2px; cursor:pointer; color:var(--accent); font-size:.84rem; list-style:none; }
+      .advanced-panel summary::-webkit-details-marker { display:none; }
+      .advanced-panel[open] summary { padding-bottom:8px; }
+      .tools-row { margin:0 0 7px; gap:7px; }
+      .search-input,.tool-btn { height:40px; border-radius:10px; }
+      .search-results { max-height:240px; margin-bottom:8px; }
+      .verse-group { display:flex; gap:7px; margin-bottom:6px; }
+      .verse-group select { flex:1; min-width:0; }
+      .scripture-card { padding:20px 22px; border-left:3px solid var(--accent); }
+      .scripture-text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size:var(--scripture-size); line-height:1.8; letter-spacing:normal; }
+      .verse-num { color:var(--accent); }
+      .focus-bar { margin-bottom:12px; }
+      .focus-nav,.focus-exit { padding:7px 10px; border-radius:10px; }
+      .personal-panel { background:var(--glass-bg); }
+      .local-only { color:var(--accent); }
+      .footer-note { color:var(--accent); }
+      @media(max-width:600px) {
+        body { padding:7px 7px 34px; }
+        .main-control-card { padding:10px 11px 12px; border-radius:14px; }
+        .controls-grid { grid-template-columns:minmax(0,1fr) 96px; gap:6px; }
+        #bookSelect,#chapterSelect { grid-column:auto; }
+        .nav-row { gap:6px; }
+        .nav-btn { min-width:38px; }
+        .read-btn,.nav-btn { height:40px; }
+        .scripture-card { padding:16px 15px; border-radius:14px; }
+        .action-area { grid-template-columns:1fr 1fr 1fr; gap:5px; margin-bottom:14px; }
+        .glass-btn { min-height:42px; padding:4px; border-radius:11px; font-size:.73rem; }
+        .focus-bar { flex-wrap:wrap; }
+        #focusReference { order:-1; flex-basis:100%; }
+        .more-menu a { right:-3px; }
+      }
+      @media(max-width:350px) {
+        .lang-btn { padding:4px 7px; }
+        .setting-btn { min-width:30px; padding:3px 6px; }
+        .reading-settings { gap:3px; }
+      }
+    </style>
 </head>
 <body>
 
 <div class="container">
-    <div class="glass-card main-control-card">
-        <div class="eyebrow" id="appEyebrow">個人讀經空間　·　慢慢讀，細細想</div>
-        <h1 id="appTitle">📖 聖經研讀</h1>
+    <div class="glass-card main-control-card"><h1 id="appTitle">📖 聖經研讀</h1>
         
         <div class="lang-switch-row">
-            <button class="lang-btn active" id="btnZH" onclick="switchLanguage('zh')">繁體中文</button>
-            <button class="lang-btn" id="btnEN" onclick="switchLanguage('en')">English</button>
-            <button class="lang-btn hotline-btn" onclick="window.open('https://cokcok1.github.io/hotline/hotline.html', '_blank')">上帝熱線 📞</button>
+            <button class="lang-btn active" id="btnZH" onclick="switchLanguage('zh')">繁中</button>
+            <button class="lang-btn" id="btnEN" onclick="switchLanguage('en')">EN</button>
+            <details class="more-menu">
+                <summary aria-label="更多功能" title="更多">⋯</summary>
+                <a href="https://cokcok1.github.io/hotline/hotline.html" target="_blank" rel="noopener">上帝熱線 📞</a>
+            </details>
         </div>
 
         <div class="subtitle" id="sourceLabel">資料來源：和合本繁體</div>
@@ -415,11 +493,11 @@
         <div class="reading-settings" aria-label="閱讀設定">
             <div class="font-controls">
                 <button class="setting-btn" type="button" id="fontDown" onclick="adjustReadingFont(-0.1)" aria-label="縮小經文字體">A−</button>
-                <span id="fontSizeLabel">字體 125%</span>
+                
                 <button class="setting-btn" type="button" id="fontUp" onclick="adjustReadingFont(0.1)" aria-label="放大經文字體">A+</button>
             </div>
-            <button class="setting-btn theme-toggle" type="button" id="themeToggle" onclick="toggleReadingTheme()">🌙 夜間模式</button>
-            <button class="setting-btn focus-toggle" type="button" id="focusToggle" onclick="toggleFocusMode(true)">⛶ 專注閱讀</button>
+            <button class="setting-btn theme-toggle" type="button" id="themeToggle" onclick="toggleReadingTheme()" aria-label="夜間模式" title="夜間模式">🌙</button>
+            <button class="setting-btn focus-toggle" type="button" id="focusToggle" onclick="toggleFocusMode(true)" aria-label="專注閱讀" title="專注閱讀">⛶</button>
             <span id="readingPosition" class="reading-position" aria-live="polite">閱讀位置會自動保存</span>
         </div>
 
@@ -428,29 +506,29 @@
             <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
         </div>
 
-        <div class="tools-row" id="toolsRow" style="display:none;">
-            <input type="text" id="searchInput" class="search-input" placeholder="輸入關鍵字 (如: 愛人如己)">
-            <button class="tool-btn search-btn" onclick="searchBible()">🔍</button>
-        </div>
-
-        <div id="searchResults" class="search-results"></div>
-
         <div id="controlGrid" class="controls-grid">
             <select id="bookSelect" class="full-width" onchange="updateChapters()"><option>載入中...</option></select>
             <select id="chapterSelect" class="full-width" onchange="updateStartVerses()"><option>-</option></select>
             
-            <div class="verse-group">
-                <select id="startVerseSelect" class="full-width" onchange="updateEndVerses()"><option>-</option></select>
-                <span id="toLabel" style="display:none; padding: 0 5px;">至</span>
-                <select id="endVerseSelect" class="full-width" style="display:none;"><option>-</option></select>
-            </div>
-
             <div class="nav-row">
                 <button class="nav-btn" id="prevBtn" onclick="prevChapter()" title="上一章">❮</button>
                 <button class="read-btn" id="readBtn" onclick="displayScripture()">閱讀經文</button>
                 <button class="nav-btn" id="nextBtn" onclick="nextChapter()" title="下一章">❯</button>
             </div>
         </div>
+        <details class="advanced-panel">
+            <summary>🔍 搜尋經文／選擇節數</summary>
+            <div class="tools-row" id="toolsRow" style="display:none;">
+                <input type="text" id="searchInput" class="search-input" placeholder="輸入關鍵字 (如: 愛人如己)">
+                <button class="tool-btn search-btn" onclick="searchBible()" aria-label="搜尋">🔍</button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+            <div class="verse-group">
+                <select id="startVerseSelect" class="full-width" onchange="updateEndVerses()"><option>-</option></select>
+                <span id="toLabel" style="display:none; padding: 0 5px;">至</span>
+                <select id="endVerseSelect" class="full-width" style="display:none;"><option>-</option></select>
+            </div>
+        </details>
     </div>
 
     <div id="resultCard" class="scripture-card">
@@ -548,11 +626,18 @@
         const fontDown = document.getElementById('fontDown');
         const fontUp = document.getElementById('fontUp');
         const position = document.getElementById('readingPosition');
-        if (!label || !themeButton) return;
-        label.textContent = (currentLang === 'zh' ? '字體 ' : 'Text ') + Math.round(currentFontSize * 100) + '%';
-        themeButton.textContent = dark
-            ? (currentLang === 'zh' ? '☀️ 日間模式' : '☀️ Light mode')
-            : (currentLang === 'zh' ? '🌙 夜間模式' : '🌙 Dark mode');
+        if (!themeButton) return;
+        if (label) label.textContent = '';
+        themeButton.textContent = dark ? '☀️' : '🌙';
+        themeButton.title = dark ? (currentLang === 'zh' ? '日間模式' : 'Light mode') : (currentLang === 'zh' ? '夜間模式' : 'Dark mode');
+        themeButton.setAttribute('aria-label', themeButton.title);
+        const focusButton = document.getElementById('focusToggle');
+        if (focusButton) {
+            focusButton.title = currentLang === 'zh' ? '專注閱讀' : 'Focus reading';
+            focusButton.setAttribute('aria-label', focusButton.title);
+        }
+        document.getElementById('fontDown').title = currentLang === 'zh' ? '縮小字體' : 'Decrease text';
+        document.getElementById('fontUp').title = currentLang === 'zh' ? '放大字體' : 'Increase text';
         fontDown.setAttribute('aria-label', currentLang === 'zh' ? '縮小經文字體' : 'Decrease text size');
         fontUp.setAttribute('aria-label', currentLang === 'zh' ? '放大經文字體' : 'Increase text size');
         if (position && !position.dataset.reference) {
@@ -715,7 +800,9 @@
     function updateUIText() {
         const t = i18n[currentLang];
         document.getElementById('appTitle').innerText = t.title;
-        document.getElementById('appEyebrow').innerText = currentLang === 'zh' ? '個人讀經空間　·　慢慢讀，細細想' : 'YOUR PERSONAL BIBLE SPACE　·　READ AND REFLECT';
+        document.querySelector('.more-menu summary').setAttribute('aria-label', currentLang === 'zh' ? '更多功能' : 'More options');
+        document.querySelector('.more-menu a').textContent = currentLang === 'zh' ? '上帝熱線 📞' : 'Faith support line 📞';
+        document.querySelector('.advanced-panel summary').textContent = currentLang === 'zh' ? '🔍 搜尋經文／選擇節數' : '🔍 Search / choose verses';
         document.getElementById('sourceLabel').innerText = t.source;
         document.querySelector('.focus-exit').textContent = currentLang === 'zh' ? '返回選章' : 'Back to chapters';
         document.querySelectorAll('.focus-nav')[0].textContent = currentLang === 'zh' ? '‹ 上一章' : '‹ Previous';
