@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>聖經研讀・清新版 (V36)</title>
+    <title>聖經研讀・清新版 (V37)</title>
 
     <link rel="apple-touch-icon" sizes="180x180" href="bible-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="bible-icon.png">
@@ -473,6 +473,80 @@
         .reading-settings { gap:3px; }
       }
     </style>
+    <style>
+      :root {
+        --bg:#fbf4ea; --text:#3b3935; --primary:#4a4843; --accent:#82796d;
+        --glass-bg:#fffaf3; --glass-border:1px solid #eadfd2; --glass-shadow:0 4px 18px rgba(89,68,47,.045);
+        --input-bg:#fffdf9; --input-border:#dfd5ca; --input-text:#373530;
+        --nav-btn-bg:#fffaf3; --nav-btn-color:#e5ded5; --highlight-color:#f1cf7555;
+      }
+      [data-theme="dark"] {
+        --bg:#1e1c19; --text:#eee9e1; --primary:#f0e8dc; --accent:#c6b9a9;
+        --glass-bg:#292621; --glass-border:1px solid #49433b; --glass-shadow:0 5px 18px rgba(0,0,0,.2);
+        --input-bg:#302d28; --input-border:#514b42; --input-text:#f6f2eb;
+        --nav-btn-bg:#302d28; --nav-btn-color:#514b42; --highlight-color:#ad7a3055;
+      }
+      body { background:var(--bg); color:var(--text); padding:8px 10px 40px; }
+      .container { max-width:900px; }
+      .glass-card,.scripture-card,.gemini-section { background:var(--glass-bg); border:var(--glass-border); box-shadow:var(--glass-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; border-radius:14px; }
+      .main-control-card { display:grid; grid-template-columns:1fr auto; align-items:center; gap:6px 10px; padding:10px 12px; margin-bottom:10px; }
+      h1 { grid-column:1; grid-row:1; text-align:left; color:var(--text); font-size:var(--scripture-size); margin:0; }
+      .lang-switch-row { grid-column:2; grid-row:1; display:flex; justify-content:flex-end; align-items:center; gap:4px; margin:0; flex-wrap:nowrap; }
+      .lang-btn { min-height:32px; padding:4px 9px; border-radius:999px; font-size:.9rem; }
+      .more-menu { position:relative; }
+      .more-menu summary { display:grid; place-items:center; width:32px; height:32px; list-style:none; cursor:pointer; border:1px solid var(--input-border); border-radius:50%; color:var(--text); font-size:.9rem; line-height:1; }
+      .more-menu summary::-webkit-details-marker { display:none; }
+      .more-menu a { position:absolute; z-index:5; right:0; top:38px; width:max-content; padding:8px 12px; border:1px solid var(--input-border); border-radius:10px; background:var(--glass-bg); color:var(--text); text-decoration:none; box-shadow:var(--glass-shadow); font-size:.9rem; }
+      .subtitle { display:none; }
+      .reading-settings { grid-column:1/-1; grid-row:2; display:flex; align-items:center; justify-content:flex-end; gap:4px; flex-wrap:nowrap; margin:0; }
+      .font-controls { gap:4px; }
+      button { font-family:inherit; font-size:.9rem !important; }
+      .setting-btn { min-height:32px; min-width:34px; padding:3px 8px; border-radius:999px; }
+      #fontSizeLabel,#readingPosition { display:none !important; }
+      .theme-toggle,.focus-toggle { min-width:34px; }
+      .loading-container { grid-column:1/-1; margin:2px 0; font-size:.8rem; }
+      .progress-bar { height:4px; margin-top:5px; }
+      .controls-grid { grid-column:1/-1; display:grid; grid-template-columns:minmax(105px,1.5fr) minmax(55px,.8fr) minmax(85px,1.2fr) 58px; gap:5px; margin-top:0; }
+      #bookSelect,#chapterSelect,#quickRangeSelect { grid-column:auto; min-width:0; }
+      select { height:40px; padding:0 8px; border-radius:10px; font-size:.9rem; }
+      .read-btn { min-width:52px; height:40px; border-radius:10px; background:var(--primary); color:var(--glass-bg); }
+      .advanced-panel { grid-column:1/-1; margin-top:0; border-top:1px solid var(--glass-border); }
+      .advanced-panel summary { padding:6px 1px 0; cursor:pointer; color:var(--accent); font-size:.84rem; list-style:none; }
+      .advanced-panel summary::-webkit-details-marker { display:none; }
+      .advanced-panel[open] summary { padding-bottom:7px; }
+      .tools-row { margin:0 0 7px; gap:6px; }
+      .search-input,.tool-btn { height:38px; border-radius:10px; }
+      .search-results { max-height:240px; margin-bottom:8px; }
+      .verse-group { display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+      .verse-group select { flex:1; min-width:0; }
+      .scripture-card { padding:18px 22px; border-left:3px solid var(--accent); }
+      .scripture-text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size:var(--scripture-size); line-height:1.8; letter-spacing:normal; }
+      .verse-num { color:var(--accent); }
+      .focus-bar { margin-bottom:12px; }
+      .focus-nav,.focus-exit { padding:7px 10px; border-radius:10px; }
+      .personal-panel { background:var(--glass-bg); }
+      .local-only,.footer-note { color:var(--accent); }
+      .footer-note { display:flex; justify-content:flex-end; gap:9px; font-size:.72rem; margin-top:12px; }
+      @media(max-width:380px) {
+        body { padding:5px 5px 28px; }
+        .main-control-card { padding:8px; gap:5px 6px; }
+        .controls-grid { grid-template-columns:minmax(92px,1.35fr) minmax(48px,.7fr) minmax(76px,1fr) 52px; gap:3px; }
+        .lang-btn { padding:4px 7px; }
+        select { padding:0 5px; font-size:.84rem; }
+        .read-btn { min-width:48px; }
+      }
+      @media(max-width:320px) {
+        .main-control-card { grid-template-columns:1fr; }
+        h1,.lang-switch-row,.reading-settings { grid-column:1; grid-row:auto; }
+        .lang-switch-row { justify-content:flex-start; }
+        .reading-settings { justify-content:flex-start; }
+        .controls-grid { grid-template-columns:1fr 70px; }
+        #quickRangeSelect { grid-column:1; }
+        .read-btn { grid-column:2; grid-row:2; }
+        #bookSelect { grid-column:1; }
+        #chapterSelect { grid-column:2; }
+      }
+    </style>
 </head>
 <body>
 
@@ -487,8 +561,6 @@
                 <a href="https://cokcok1.github.io/hotline/hotline.html" target="_blank" rel="noopener">上帝熱線 📞</a>
             </details>
         </div>
-
-        <div class="subtitle" id="sourceLabel">資料來源：和合本繁體</div>
 
         <div class="reading-settings" aria-label="閱讀設定">
             <div class="font-controls">
@@ -507,26 +579,26 @@
         </div>
 
         <div id="controlGrid" class="controls-grid">
-            <select id="bookSelect" class="full-width" onchange="updateChapters()"><option>載入中...</option></select>
-            <select id="chapterSelect" class="full-width" onchange="updateStartVerses()"><option>-</option></select>
-            
-            <div class="nav-row">
-                <button class="nav-btn" id="prevBtn" onclick="prevChapter()" title="上一章">❮</button>
-                <button class="read-btn" id="readBtn" onclick="displayScripture()">閱讀經文</button>
-                <button class="nav-btn" id="nextBtn" onclick="nextChapter()" title="下一章">❯</button>
-            </div>
+            <select id="bookSelect" aria-label="書卷" onchange="updateChapters()"><option>載入中...</option></select>
+            <select id="chapterSelect" aria-label="章數" onchange="updateStartVerses()"><option>-</option></select>
+            <select id="quickRangeSelect" aria-label="經文範圍" onchange="applyQuickRange()">
+                <option value="all">整章</option>
+                <option value="firstToEnd">第 1 節至末節</option>
+                <option value="custom">自選節數…</option>
+            </select>
+            <button class="read-btn" id="readBtn" onclick="displayScripture()">閱讀</button>
         </div>
         <details class="advanced-panel">
-            <summary>🔍 搜尋經文／選擇節數</summary>
+            <summary>🔍 搜尋經文／自選節數</summary>
             <div class="tools-row" id="toolsRow" style="display:none;">
                 <input type="text" id="searchInput" class="search-input" placeholder="輸入關鍵字 (如: 愛人如己)">
                 <button class="tool-btn search-btn" onclick="searchBible()" aria-label="搜尋">🔍</button>
             </div>
             <div id="searchResults" class="search-results"></div>
             <div class="verse-group">
-                <select id="startVerseSelect" class="full-width" onchange="updateEndVerses()"><option>-</option></select>
-                <span id="toLabel" style="display:none; padding: 0 5px;">至</span>
-                <select id="endVerseSelect" class="full-width" style="display:none;"><option>-</option></select>
+                <select id="startVerseSelect" aria-label="起始節" onchange="updateEndVerses()"><option>-</option></select>
+                <span id="toLabel" style="display:none; padding:0 2px;">至</span>
+                <select id="endVerseSelect" aria-label="結束節" style="display:none;"><option>-</option></select>
             </div>
         </details>
     </div>
@@ -573,7 +645,7 @@
             <div id="geminiResult" class="gemini-content"></div>
         </div>
 
-        <div class="footer-note" id="footerVer">Powered by Google Gemini AI. 內容只供參考 2026-12-05 (V36)</div>
+        <div class="footer-note"><span id="sourceLabel">資料來源：和合本繁體</span><span id="footerVer">V37</span></div>
     </div>
 </div>
 
@@ -814,7 +886,12 @@
         document.querySelector('.saved-heading').textContent = currentLang === 'zh' ? '已收藏經文' : 'Saved passages';
         renderPersonalBookmarks();
         document.getElementById('searchInput').placeholder = t.searchPlaceholder;
-        document.getElementById('readBtn').innerText = t.readBtn;
+        document.getElementById('readBtn').innerText = currentLang === 'zh' ? '閱讀' : 'Read';
+        const range = document.getElementById('quickRangeSelect');
+        range.options[0].text = currentLang === 'zh' ? '整章' : 'Whole chapter';
+        range.options[1].text = currentLang === 'zh' ? '第 1 節至末節' : 'Verse 1 to last';
+        range.options[2].text = currentLang === 'zh' ? '自選節數…' : 'Choose verses…';
+        document.querySelector('.advanced-panel summary').textContent = currentLang === 'zh' ? '🔍 搜尋經文／自選節數' : '🔍 Search / choose verses';
         document.getElementById('contextBtn').innerText = t.wholeChapterBtn;
         
         // 處理特殊按鈕文字
@@ -824,7 +901,7 @@
         document.getElementById('geminiHeader').innerText = t.geminiHeader;
         document.getElementById('loadingMsg').innerText = t.loadingMsg;
         // V35 更新
-        document.getElementById('footerVer').innerText = `${t.footer} ${today} (V36)`;
+        document.getElementById('footerVer').innerText = 'V37';
         document.getElementById('loadingText').innerText = t.loadingText;
         document.getElementById('toLabel').innerText = t.to;
         updateReadingSettingsLabels();
@@ -1035,6 +1112,40 @@
             });
         }
         updateEndVerses();
+        syncQuickRange();
+    }
+
+    function applyQuickRange() {
+        const choice = document.getElementById('quickRangeSelect').value;
+        if (choice === 'custom') {
+            document.querySelector('.advanced-panel').open = true;
+            document.getElementById('startVerseSelect').focus();
+            return;
+        }
+        if (choice === 'all') {
+            startVerSel.value = 'all';
+            updateEndVerses();
+            return;
+        }
+        const verses = bibleData[bookSel.value] && bibleData[bookSel.value][chapSel.value]
+            ? Object.keys(bibleData[bookSel.value][chapSel.value]).map(Number).sort((a,b)=>a-b) : [];
+        if (!verses.length) return;
+        startVerSel.value = String(verses[0]);
+        updateEndVerses();
+        endVerSel.value = String(verses[verses.length - 1]);
+    }
+
+    function syncQuickRange() {
+        const quick = document.getElementById('quickRangeSelect');
+        if (!quick || !startVerSel) return;
+        if (startVerSel.value === 'all') {
+            quick.value = 'all';
+            return;
+        }
+        const verses = bibleData[bookSel.value] && bibleData[bookSel.value][chapSel.value]
+            ? Object.keys(bibleData[bookSel.value][chapSel.value]).map(Number).sort((a,b)=>a-b) : [];
+        quick.value = verses.length && Number(startVerSel.value) === verses[0] && Number(endVerSel.value) === verses[verses.length - 1]
+            ? 'firstToEnd' : 'custom';
     }
 
     function updateEndVerses() {
@@ -1043,6 +1154,7 @@
         if (startVal === "all") {
             document.getElementById('toLabel').style.display = "none";
             endVerSel.style.display = "none";
+            syncQuickRange();
             return;
         }
         document.getElementById('toLabel').style.display = "block";
@@ -1062,6 +1174,7 @@
                 }
             });
         }
+        syncQuickRange();
     }
 
     function nextChapter() {
@@ -1119,6 +1232,7 @@
         const book = bookSel.value;
         const chap = chapSel.value;
         const startVer = startVerSel.value;
+        syncQuickRange();
         let displayText = "";
         let refText = "";
         const contextBtn = document.getElementById('contextBtn');
