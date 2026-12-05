@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bible-reader-shell-v39';
+const CACHE_NAME = 'bible-reader-shell-v40';
 const APP_SHELL = [
   './index.html',
   './manifest.json',
@@ -29,13 +29,20 @@ self.addEventListener('fetch', event => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then(response => {
+      (async () => {
+        try {
+          const freshUrl = new URL(request.url);
+          freshUrl.searchParams.set('__reader_version', '40');
+          const response = await fetch(new Request(freshUrl.toString(), { cache: 'reload' }));
+          if (!response.ok) throw new Error('Network response was not successful');
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put('./index.html', copy);
           return response;
-        })
-        .catch(async () => (await caches.match(request)) || (await caches.match('./index.html')))
+        } catch (error) {
+          return (await caches.match(request)) || (await caches.match('./index.html'));
+        }
+      })()
     );
     return;
   }
