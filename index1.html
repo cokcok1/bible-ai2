@@ -874,8 +874,7 @@
         document.getElementById('appTitle').innerText = t.title;
         document.querySelector('.more-menu summary').setAttribute('aria-label', currentLang === 'zh' ? '更多功能' : 'More options');
         document.querySelector('.more-menu a').textContent = currentLang === 'zh' ? '上帝熱線 📞' : 'Faith support line 📞';
-        document.querySelector('.advanced-panel summary').textContent = currentLang === 'zh' ? '🔍 搜尋經文／選擇節數' : '🔍 Search / choose verses';
-        document.getElementById('sourceLabel').innerText = t.source;
+                document.getElementById('sourceLabel').innerText = t.source;
         document.querySelector('.focus-exit').textContent = currentLang === 'zh' ? '返回選章' : 'Back to chapters';
         document.querySelectorAll('.focus-nav')[0].textContent = currentLang === 'zh' ? '‹ 上一章' : '‹ Previous';
         document.querySelectorAll('.focus-nav')[1].textContent = currentLang === 'zh' ? '下一章 ›' : 'Next ›';
@@ -1133,6 +1132,7 @@
         startVerSel.value = String(verses[0]);
         updateEndVerses();
         endVerSel.value = String(verses[verses.length - 1]);
+        syncQuickRange();
     }
 
     function syncQuickRange() {
