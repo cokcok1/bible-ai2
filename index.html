@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>聖經研讀(V40)</title>
+    <title>聖經研讀(V41)</title>
 
     <link rel="apple-touch-icon" sizes="180x180" href="pwa-icon-180.png">
     <link rel="icon" type="image/png" sizes="192x192" href="pwa-icon-192.png">
@@ -575,6 +575,40 @@
         .setting-btn { min-width:27px; padding:2px 4px; }
       }
     </style>
+<style>
+/* Gemini 解經閱讀：重點紅字、較易讀字級及項目留白 */
+.gemini-content {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.gemini-content strong,
+.gemini-content mark {
+  color: #b42318;
+  font-weight: 700;
+}
+.gemini-content mark {
+  background: rgba(180, 35, 24, 0.10);
+  border-radius: 3px;
+  padding: 0 .08em;
+}
+.gemini-content h1,
+.gemini-content h2,
+.gemini-content h3 {
+  line-height: 1.4;
+  margin: 1.2em 0 .55em;
+}
+.gemini-content li {
+  line-height: 1.7;
+  margin-bottom: .25em;
+}
+.gemini-content li + li {
+  margin-top: .5em;
+}
+@media (max-width: 600px) {
+  .gemini-content { font-size: 1.12rem; }
+}
+</style>
 </head>
 <body>
 
@@ -671,7 +705,7 @@
             <div id="geminiResult" class="gemini-content"></div>
         </div>
 
-        <div class="footer-note"><span id="sourceLabel">資料來源：和合本繁體</span><span id="footerVer">V40</span></div>
+        <div class="footer-note"><span id="sourceLabel">資料來源：和合本繁體</span><span id="footerVer">V41</span></div>
     </div>
 </div>
 
@@ -924,7 +958,7 @@
         document.getElementById('geminiHeader').innerText = t.geminiHeader;
         document.getElementById('loadingMsg').innerText = t.loadingMsg;
         // V35 更新
-        document.getElementById('footerVer').innerText = 'V40';
+        document.getElementById('footerVer').innerText = 'V41';
         document.getElementById('loadingText').innerText = t.loadingText;
         document.getElementById('toLabel').innerText = t.to;
         updateReadingSettingsLabels();
