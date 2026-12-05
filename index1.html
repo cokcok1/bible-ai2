@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>聖經研讀・清新版 (V37)</title>
+    <title>聖經研讀(V37)</title>
 
     <link rel="apple-touch-icon" sizes="180x180" href="bible-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="bible-icon.png">
@@ -245,33 +245,33 @@
         }
         .context-btn:active { transform: translateY(2px); }
 
-        /* Gemini 區塊 */
-        .gemini-section {
+        /*  區塊 */
+        .-section {
             display: none; 
             background: var(--glass-bg);
             padding: 25px; border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid var(--glass-border); 
             margin-top: 20px; color: var(--text);
         }
-        .gemini-header {
+        .-header {
             display: flex; align-items: center; gap: 10px;
             font-size: 1.2rem; font-weight: bold; color: var(--text);
-            margin-bottom: 10px; border-bottom: 2px solid var(--gemini-title-border); padding-bottom: 10px;
+            margin-bottom: 10px; border-bottom: 2px solid var(---title-border); padding-bottom: 10px;
         }
-        .gemini-content { font-size: 1.05rem; line-height: 1.7; color: var(--text); opacity: 0.9; }
-        .gemini-content h1, .gemini-content h2, .gemini-content h3 { 
+        .-content { font-size: 1.05rem; line-height: 1.7; color: var(--text); opacity: 0.9; }
+        .-content h1, .-content h2, .-content h3 { 
             color: var(--primary); margin-top: 15px; margin-bottom: 8px; font-size: 1.1em; 
         }
-        .gemini-content p { margin-bottom: 10px; }
-        .gemini-content strong { color: #e74c3c; } 
-        [data-theme="dark"] .gemini-content strong { color: #ff6b6b; }
+        .-content p { margin-bottom: 10px; }
+        .-content strong { color: #e74c3c; } 
+        [data-theme="dark"] .-content strong { color: #ff6b6b; }
         
-        .gemini-content ul { padding-left: 20px; margin-bottom: 10px; }
+        .-content ul { padding-left: 20px; margin-bottom: 10px; }
 
         .ai-loading { text-align: center; padding: 20px; font-style: italic; color: #888; display: none; }
         .ai-spinner {
             display: inline-block; width: 20px; height: 20px;
-            border: 3px solid rgba(128,128,128,0.2); border-top: 3px solid var(--gemini-title-border);
+            border: 3px solid rgba(128,128,128,0.2); border-top: 3px solid var(---title-border);
             border-radius: 50%; animation: spin 1s linear infinite; margin-right: 10px; vertical-align: middle;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
@@ -327,7 +327,7 @@
       body { background:radial-gradient(ellipse at 12% 0%,#d9eee4 0,transparent 38%),var(--bg); color:var(--text); padding:clamp(14px,3vw,34px) 18px 60px; }
       [data-theme="dark"] body { background:radial-gradient(ellipse at 12% 0%,#1b3931 0,transparent 38%),var(--bg); }
       .container { max-width:980px; }
-      .glass-card,.scripture-card,.gemini-section { background:var(--glass-bg); border:var(--glass-border); box-shadow:var(--glass-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; border-radius:24px; }
+      .glass-card,.scripture-card,.-section { background:var(--glass-bg); border:var(--glass-border); box-shadow:var(--glass-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; border-radius:24px; }
       .main-control-card { padding:clamp(22px,4vw,38px); }
       .eyebrow { text-align:center; color:var(--accent); font-size:.78rem; letter-spacing:.14em; font-weight:800; margin:2px 0 8px; }
       h1 { color:var(--text); font-size:clamp(1.8rem,4vw,2.35rem); letter-spacing:-.04em; margin:0 0 14px; }
@@ -411,7 +411,7 @@
       }
       body { background:var(--bg); color:var(--text); padding:10px 12px 48px; }
       .container { max-width:900px; }
-      .glass-card,.scripture-card,.gemini-section { background:var(--glass-bg); border:var(--glass-border); box-shadow:var(--glass-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; border-radius:16px; }
+      .glass-card,.scripture-card,.-section { background:var(--glass-bg); border:var(--glass-border); box-shadow:var(--glass-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; border-radius:16px; }
       .main-control-card { padding:12px 16px 14px; margin-bottom:12px; }
       h1 { text-align:left; color:var(--text); font-size:1.1rem; margin:0; }
       .lang-switch-row { margin:0; gap:3px; justify-content:flex-end; flex-wrap:nowrap; }
@@ -488,7 +488,7 @@
       }
       body { background:var(--bg); color:var(--text); padding:8px 10px 40px; }
       .container { max-width:900px; }
-      .glass-card,.scripture-card,.gemini-section { background:var(--glass-bg); border:var(--glass-border); box-shadow:var(--glass-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; border-radius:14px; }
+      .glass-card,.scripture-card,.-section { background:var(--glass-bg); border:var(--glass-border); box-shadow:var(--glass-shadow); backdrop-filter:none; -webkit-backdrop-filter:none; border-radius:14px; }
       .main-control-card { display:grid; grid-template-columns:1fr auto; align-items:center; gap:6px 10px; padding:10px 12px; margin-bottom:10px; }
       h1 { grid-column:1; grid-row:1; text-align:left; color:var(--text); font-size:var(--scripture-size); margin:0; }
       .lang-switch-row { grid-column:2; grid-row:1; display:flex; justify-content:flex-end; align-items:center; gap:4px; margin:0; flex-wrap:nowrap; }
@@ -606,9 +606,9 @@
     <div id="resultCard" class="scripture-card">
         
         <div id="actionArea" class="action-area">
-            <button class="glass-btn ai-btn" id="geminiBtn" onclick="callGeminiAPI()">✨ Gemini解經<br>(解經只供參考)</button>
-            <button class="glass-btn tts-btn" id="ttsBtn" onclick="toggleReadAloud()">🗣️ 廣東話朗讀</button>
-            <button class="glass-btn copy-btn" id="copyBtn" onclick="copyPrompt()">📋 僅複製指令</button>
+            <button class="glass-btn ai-btn" id="Btn" onclick="callAPI()">Gemini解經<br>(只供參考)</button>
+            <button class="glass-btn tts-btn" id="ttsBtn" onclick="toggleReadAloud()">廣東話朗讀</button>
+            <button class="glass-btn copy-btn" id="copyBtn" onclick="copyPrompt()">僅複製指令</button>
         </div>
 
         <div class="focus-bar">
